@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using ThreatusionProj.Models;
 using System.Linq;
+
 namespace ThreatusionProj.Services;
 
 public class NvdClient
@@ -56,7 +57,7 @@ public class NvdClient
 
         return await response.Content.ReadAsStringAsync();
     }
-    
+
     public async Task<NvdResponse> GetRecentCvesAsModelAsync(
         DateOnly startDate,
         DateOnly endDate,
@@ -77,100 +78,103 @@ public class NvdClient
 
         return result;
     }
-    
-    
-public async Task<string> GetFirstCveDetailsAsync(
-    DateOnly startDate,
-    DateOnly endDate,
-    int resultsPerPage)
-{
-    var response = await GetRecentCvesAsModelAsync(
-        startDate,
-        endDate,
-        resultsPerPage);
 
-    if (response.Vulnerabilities.Count == 0)
+
+    public async Task<CveDetails> GetFirstCveDetailsAsync(
+        DateOnly startDate,
+        DateOnly endDate,
+        int resultsPerPage)
     {
-        return "No CVEs found.";
-    }
-
-    var cve = response.Vulnerabilities[0].Cve;
-
-    var id = cve.GetProperty("id").GetString();
-    var published = cve.GetProperty("published").GetString();
-    var status = cve.GetProperty("vulnStatus").GetString();
-
-    // Extract English description
-    string? description = null;
-
-    if (cve.TryGetProperty("descriptions", out var descriptions))
-    {
-        foreach (var item in descriptions.EnumerateArray())
+        var response = await GetRecentCvesAsModelAsync(
+            startDate,
+            endDate,
+            resultsPerPage);
+        if (response.Vulnerabilities.Count == 0)
         {
-            if (item.TryGetProperty("lang", out var lang) &&
-                lang.GetString() == "en" &&
-                item.TryGetProperty("value", out var value))
+            return new CveDetails
             {
-                description = value.GetString();
-                break;
-            }
+                Id = null,
+                Description = "No CVEs found."
+            };
         }
-    }
 
-    // Extract reference URLs
-    var referenceUrls = new List<string>();
+        var cve = response.Vulnerabilities[0].Cve;
 
-    if (cve.TryGetProperty("references", out var references))
-    {
-        foreach (var reference in references.EnumerateArray())
+        var id = cve.GetProperty("id").GetString();
+        var published = cve.GetProperty("published").GetString();
+        var status = cve.GetProperty("vulnStatus").GetString();
+
+        // Extract English description
+        string? description = null;
+
+        if (cve.TryGetProperty("descriptions", out var descriptions))
         {
-            if (reference.TryGetProperty("url", out var url))
+            foreach (var item in descriptions.EnumerateArray())
             {
-                var referenceUrl = url.GetString();
-
-                if (!string.IsNullOrWhiteSpace(referenceUrl))
+                if (item.TryGetProperty("lang", out var lang) &&
+                    lang.GetString() == "en" &&
+                    item.TryGetProperty("value", out var value))
                 {
-                    referenceUrls.Add(referenceUrl);
+                    description = value.GetString();
+                    break;
                 }
             }
         }
-    }
 
-    var referenceCount = referenceUrls.Count;
+        // Extract reference URLs
+        var referenceUrls = new List<string>();
 
-    // Extract CVSS v3.1 score and severity
-    double? cvssScore = null;
-    string? cvssSeverity = null;
-
-    if (cve.TryGetProperty("metrics", out var metrics) &&
-        metrics.TryGetProperty("cvssMetricV31", out var cvssMetrics) &&
-        cvssMetrics.ValueKind == System.Text.Json.JsonValueKind.Array &&
-        cvssMetrics.GetArrayLength() > 0 &&
-        cvssMetrics[0].TryGetProperty("cvssData", out var cvssData))
-    {
-        if (cvssData.TryGetProperty("baseScore", out var baseScore) &&
-            baseScore.ValueKind == System.Text.Json.JsonValueKind.Number)
+        if (cve.TryGetProperty("references", out var references))
         {
-            cvssScore = baseScore.GetDouble();
+            foreach (var reference in references.EnumerateArray())
+            {
+                if (reference.TryGetProperty("url", out var url))
+                {
+                    var referenceUrl = url.GetString();
+
+                    if (!string.IsNullOrWhiteSpace(referenceUrl))
+                    {
+                        referenceUrls.Add(referenceUrl);
+                    }
+                }
+            }
         }
 
-        if (cvssData.TryGetProperty("baseSeverity", out var severity))
+        var referenceCount = referenceUrls.Count;
+
+        // Extract CVSS v3.1 score and severity
+        double? cvssScore = null;
+        string? cvssSeverity = null;
+
+        if (cve.TryGetProperty("metrics", out var metrics) &&
+            metrics.TryGetProperty("cvssMetricV31", out var cvssMetrics) &&
+            cvssMetrics.ValueKind == System.Text.Json.JsonValueKind.Array &&
+            cvssMetrics.GetArrayLength() > 0 &&
+            cvssMetrics[0].TryGetProperty("cvssData", out var cvssData))
         {
-            cvssSeverity = severity.GetString();
+            if (cvssData.TryGetProperty("baseScore", out var baseScore) &&
+                baseScore.ValueKind == System.Text.Json.JsonValueKind.Number)
+            {
+                cvssScore = baseScore.GetDouble();
+            }
+
+            if (cvssData.TryGetProperty("baseSeverity", out var severity))
+            {
+                cvssSeverity = severity.GetString();
+            }
         }
+
+
+        return new CveDetails
+        {
+            Id = id,
+            Published = published,
+            Status = status,
+            Description = description,
+            References = referenceUrls,
+            ReferenceCount = referenceCount,
+            CvssScore = cvssScore,
+            CvssSeverity = cvssSeverity
+        };
     }
-
-    return $"""
-        CVE ID: {id}
-        Published: {published}
-        Status: {status}
-        Description: {description ?? "Not available"}
-        Reference Count: {referenceCount}
-        References:
-        {string.Join("\n", referenceUrls)}
-        CVSS v3.1 Score: {cvssScore?.ToString() ?? "Not available"}
-        CVSS v3.1 Severity: {cvssSeverity ?? "Not available"}
-        """;
-}
-
 }

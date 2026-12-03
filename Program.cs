@@ -91,7 +91,7 @@ app.MapGet("/api/nvd/test", async (
         var result = await nvdClient.GetFirstCveDetailsAsync(
             start, end, count);
 
-        return Results.Text(result);
+        return Results.Json(result);
     }
     catch (HttpRequestException ex)
     {

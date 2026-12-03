@@ -14,6 +14,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/models/CveDetails.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Services/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/NvdClient.cs" afterDir="false" />
@@ -48,6 +49,7 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Services/NvdClient.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/models/CveDetails.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/models/NvdResponse.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -127,7 +129,8 @@
     <MESSAGE value="check having c# json output format" />
     <MESSAGE value="add srartdate and enddate and resultperpage as filters." />
     <MESSAGE value="tranfer response into c# elementjson" />
-    <option name="LAST_COMMIT_MESSAGE" value="tranfer response into c# elementjson" />
+    <MESSAGE value="get details of cve by a specific method" />
+    <option name="LAST_COMMIT_MESSAGE" value="get details of cve by a specific method" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
