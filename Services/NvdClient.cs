@@ -1,5 +1,6 @@
 using System.Globalization;
-
+using System.Text.Json;
+using ThreatusionProj.Models;
 namespace ThreatusionProj.Services;
 
 public class NvdClient
@@ -53,5 +54,26 @@ public class NvdClient
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadAsStringAsync();
+    }
+    
+    public async Task<NvdResponse> GetRecentCvesAsModelAsync(
+        DateOnly startDate,
+        DateOnly endDate,
+        int resultsPerPage)
+    {
+        var json = await GetRecentCvesAsync(
+            startDate,
+            endDate,
+            resultsPerPage);
+
+        var result = JsonSerializer.Deserialize<NvdResponse>(json);
+
+        if (result is null)
+        {
+            throw new InvalidOperationException(
+                "NVD returned an empty or invalid response.");
+        }
+
+        return result;
     }
 }
