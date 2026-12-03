@@ -3,8 +3,16 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Hosting;
 using ThreatusionProj.Services;
+using Microsoft.EntityFrameworkCore;
+using ThreatusionProj.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+
+
+builder.Services.AddDbContext<ThreatFusionDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("ThreatFusionDb")));
+
 
 // Register NvdClient and configure its HttpClient.
 builder.Services.AddHttpClient<NvdClient>(client =>
@@ -14,6 +22,17 @@ builder.Services.AddHttpClient<NvdClient>(client =>
 });
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider
+        .GetRequiredService<ThreatFusionDbContext>();
+
+    var canConnect = await db.Database.CanConnectAsync();
+
+    Console.WriteLine(
+        $"Database connection successful: {canConnect}");
+}
 
 // Temporary endpoint to verify configuration.
 app.MapGet("/api/nvd/config-test", (

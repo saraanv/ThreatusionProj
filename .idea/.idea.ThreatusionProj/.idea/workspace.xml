@@ -14,9 +14,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Entities/BaseEntity.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Entities/Vulnerability.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/appsettings.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/NvdClient.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ThreatusionProj.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/ThreatusionProj.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,6 +51,9 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Entities/BaseEntity.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Entities/Vulnerability.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Services/NvdClient.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/models/CveDetails.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/models/NvdResponse.cs" root0="FORCE_HIGHLIGHTING" />
@@ -130,7 +137,8 @@
     <MESSAGE value="tranfer response into c# elementjson" />
     <MESSAGE value="get details of cve by a specific method" />
     <MESSAGE value="get datails as properties" />
-    <option name="LAST_COMMIT_MESSAGE" value="get datails as properties" />
+    <MESSAGE value="handle multiple cves by foreach" />
+    <option name="LAST_COMMIT_MESSAGE" value="handle multiple cves by foreach" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
