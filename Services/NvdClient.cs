@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace ThreatusionProj.Services;
 
 public class NvdClient
@@ -13,7 +15,10 @@ public class NvdClient
         _configuration = configuration;
     }
 
-    public async Task<string> GetRecentCvesAsync()
+    public async Task<string> GetRecentCvesAsync(
+        DateOnly startDate,
+        DateOnly endDate,
+        int resultsPerPage)
     {
         var apiKey = _configuration["Nvd:ApiKey"];
 
@@ -23,9 +28,23 @@ public class NvdClient
                 "NVD API Key is not configured.");
         }
 
+        var start = Uri.EscapeDataString(
+            startDate.ToString(
+                "yyyy-MM-dd", CultureInfo.InvariantCulture)
+            + "T00:00:00.000");
+
+        var end = Uri.EscapeDataString(
+            endDate.ToString(
+                "yyyy-MM-dd", CultureInfo.InvariantCulture)
+            + "T23:59:59.999");
+
+        var endpoint =
+            $"cves/2.0?pubStartDate={start}" +
+            $"&pubEndDate={end}" +
+            $"&resultsPerPage={resultsPerPage}";
+
         using var request = new HttpRequestMessage(
-            HttpMethod.Get,
-            "cves/2.0?resultsPerPage=5");
+            HttpMethod.Get, endpoint);
 
         request.Headers.Add("apiKey", apiKey);
 
