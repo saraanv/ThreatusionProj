@@ -86,4 +86,31 @@ public class NvdImportService
 
         return (fetched, saved, fetched - saved);
     }
+    
+    private async Task<ThreatSource> GetOrCreateNvdSourceAsync()
+    {
+        var source = await _dbContext.ThreatSources
+            .SingleOrDefaultAsync(x => x.Code == "NVD");
+
+        if (source is not null)
+        {
+            return source;
+        }
+
+        var now = DateTimeOffset.UtcNow;
+
+        source = new ThreatSource
+        {
+            Code = "NVD",
+            Name = "National Vulnerability Database",
+            BaseUrl = "https://nvd.nist.gov/",
+            IsEnabled = true,
+            CreatedAtUtc = now
+        };
+
+        _dbContext.ThreatSources.Add(source);
+        await _dbContext.SaveChangesAsync();
+
+        return source;
+    }
 }

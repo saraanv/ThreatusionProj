@@ -14,11 +14,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Entities/SourceRecord.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Entities/ThreatSource.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Migrations/ThreatFusionDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/ThreatFusionDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/NvdImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/NvdImportService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -142,7 +138,8 @@
     <MESSAGE value="handle multiple cves by foreach" />
     <MESSAGE value="add db connection and entities" />
     <MESSAGE value="save data in db" />
-    <option name="LAST_COMMIT_MESSAGE" value="save data in db" />
+    <MESSAGE value="Add ThreatSources And SourceRecords" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add ThreatSources And SourceRecords" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
