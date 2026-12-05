@@ -1,3 +1,4 @@
+using System.Text.Json;
 namespace ThreatusionProj.Models;
 
 public class CveDetails
@@ -16,4 +17,5 @@ public class CveDetails
     public double? CvssScore { get; set; }
 
     public string? CvssSeverity { get; set; }
+    public JsonElement RawJson { get; set; }
 }

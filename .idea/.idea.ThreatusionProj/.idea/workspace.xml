@@ -14,7 +14,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/NvdClient.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Services/NvdImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/NvdImportService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/CveDetails.cs" beforeDir="false" afterPath="$PROJECT_DIR$/models/CveDetails.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,6 +57,7 @@
     <setting file="file://$PROJECT_DIR$/Services/NvdClient.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Services/NvdImportService.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/models/CveDetails.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/models/NvdCveRecord.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/models/NvdResponse.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -139,7 +143,9 @@
     <MESSAGE value="add db connection and entities" />
     <MESSAGE value="save data in db" />
     <MESSAGE value="Add ThreatSources And SourceRecords" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add ThreatSources And SourceRecords" />
+    <MESSAGE value="Saving in ThreatSources table" />
+    <MESSAGE value="add a  ethod for GetRawCveRecordsAsync" />
+    <option name="LAST_COMMIT_MESSAGE" value="add a  ethod for GetRawCveRecordsAsync" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

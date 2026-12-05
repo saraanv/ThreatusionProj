@@ -277,7 +277,8 @@ public class NvdClient
                 References = referenceUrls,
                 ReferenceCount = referenceUrls.Count,
                 CvssScore = cvssScore,
-                CvssSeverity = cvssSeverity
+                CvssSeverity = cvssSeverity,
+                RawJson = cve.Clone()
             };
 
             results.Add(details);
