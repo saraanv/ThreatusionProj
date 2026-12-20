@@ -23,7 +23,7 @@ builder.Services.AddHttpClient<NvdClient>(client =>
 
 
 builder.Services.AddScoped<NvdImportService>();
-
+builder.Services.AddHttpClient<CisaKevImportService>();
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -219,6 +219,16 @@ app.MapPost("/api/nvd/import", async (
             statusCode: StatusCodes.Status500InternalServerError);
     }
 });
+
+app.MapPost("/api/cisa-kev/import",
+    async (
+        CisaKevImportService service,
+        CancellationToken cancellationToken) =>
+    {
+        var result = await service.ImportAsync(cancellationToken);
+        return Results.Ok(result);
+    });
+
 
 app.Run();
 

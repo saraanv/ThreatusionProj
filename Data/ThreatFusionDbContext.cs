@@ -16,7 +16,7 @@ public class ThreatFusionDbContext : DbContext
     public DbSet<ThreatSource> ThreatSources => Set<ThreatSource>();
 
     public DbSet<SourceRecord> SourceRecords => Set<SourceRecord>();
-
+    public DbSet<CisaKevEntry> CisaKevEntries => Set<CisaKevEntry>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
