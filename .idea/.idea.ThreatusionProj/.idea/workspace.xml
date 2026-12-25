@@ -14,8 +14,60 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Properties/launchSettings.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Common/Validation/NvdDateRangeValidator.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaImportResultDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaKevFeed.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaKevRecord.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/CveDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/NvdConfigurationDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/NvdImportResultDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Vulnerabilities/PagedVulnerabilitiesDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Vulnerabilities/VulnerabilityDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Vulnerabilities/VulnerabilityDtoMapper.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DependencyInjection.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/CisaKev/Commands/ImportCisaKevCommand.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/CisaKev/Commands/ImportCisaKevCommandHandler.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommand.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdConfigurationQuery.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdConfigurationQueryHandler.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQuery.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQueryHandler.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Vulnerabilities/Queries/GetVulnerabilityQuery.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Vulnerabilities/Queries/GetVulnerabilityQueryHandler.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Vulnerabilities/Queries/ListVulnerabilitiesQuery.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Features/Vulnerabilities/Queries/ListVulnerabilitiesQueryHandler.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ICisaKevRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/IThreatSourceRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/IUnitOfWork.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/IVulnerabilityRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Services/ICisaKevClient.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/DependencyInjection.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/CisaKev/CisaKevClient.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/CisaKevRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/ThreatSourceRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/UnitOfWork.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/VulnerabilityRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WebApi/ApplicationBuilderExtensions.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Contracts.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Handlers.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/CisaKevController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/CisaKevController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/NvdController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/NvdController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/VulnerabilitiesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/VulnerabilitiesController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/Repositories.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/ExternalClients.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ThreatusionProj.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/ThreatusionProj.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/CveDetails.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/CveDetails.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/NvdCveRecord.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/Models/NvdCveRecord.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/NvdResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/Models/NvdResponse.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -68,23 +120,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.000000000000016" />
-      <entry key="S10" value="1.0000007067695071" />
-      <entry key="S30" value="1.0925655341194822" />
-      <entry key="S60" value="2.771905100191705" />
-      <entry key="M2" value="8.791857838362361" />
-      <entry key="M5" value="22.994471074229697" />
-      <entry key="M10" value="50.90370286966598" />
-      <entry key="M15" value="84.06653231900722" />
-      <entry key="M30" value="163.90180196449083" />
-      <entry key="H1" value="242.5840455312665" />
-      <entry key="H2" value="298.8732597719776" />
-      <entry key="H4" value="332.6915156150246" />
-      <entry key="D1" value="364.277904362322" />
-      <entry key="W1" value="370.03108376987205" />
+      <entry key="MS100" value="1.0008098827098444" />
+      <entry key="MS500" value="1.254728190101509" />
+      <entry key="S2" value="2.3228386359561934" />
+      <entry key="S5" value="3.426163623380851" />
+      <entry key="S10" value="4.084519530581882" />
+      <entry key="S30" value="4.660021008325069" />
+      <entry key="S60" value="4.833187929151365" />
+      <entry key="M2" value="5.383697330498502" />
+      <entry key="M5" value="12.104192560033274" />
+      <entry key="M10" value="33.347239358700406" />
+      <entry key="M15" value="61.91444798316545" />
+      <entry key="M30" value="139.86827158051003" />
+      <entry key="H1" value="225.05386249581073" />
+      <entry key="H2" value="289.65650415317066" />
+      <entry key="H4" value="329.68250789137466" />
+      <entry key="D1" value="367.8014727859049" />
+      <entry key="W1" value="374.81646110526896" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -106,23 +158,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.4033208796110631" />
-      <entry key="MS500" value="0.833931043824964" />
-      <entry key="S2" value="0.9556140695971317" />
-      <entry key="S5" value="0.9820034512421352" />
-      <entry key="S10" value="0.9909615789570452" />
-      <entry key="S30" value="1.0895192781039162" />
-      <entry key="S60" value="2.7701590162243304" />
-      <entry key="M2" value="8.790580800330693" />
-      <entry key="M5" value="22.993538264979364" />
-      <entry key="M10" value="50.902847225299695" />
-      <entry key="M15" value="84.06568231133228" />
-      <entry key="M30" value="163.90105431340234" />
-      <entry key="H1" value="242.58351551848995" />
-      <entry key="H2" value="298.87293921753195" />
-      <entry key="H4" value="332.69133868743813" />
-      <entry key="D1" value="364.2778722853567" />
-      <entry key="W1" value="370.03107912011745" />
+      <entry key="MS100" value="0.9667078537491123" />
+      <entry key="MS500" value="1.2428147611780624" />
+      <entry key="S2" value="2.299551713607877" />
+      <entry key="S5" value="3.408714438329349" />
+      <entry key="S10" value="4.073657633194729" />
+      <entry key="S30" value="4.655820052165144" />
+      <entry key="S60" value="4.831002193690602" />
+      <entry key="M2" value="5.382517691283995" />
+      <entry key="M5" value="12.103453458133123" />
+      <entry key="M10" value="33.3465369895803" />
+      <entry key="M15" value="61.913721819359274" />
+      <entry key="M30" value="139.8675809595584" />
+      <entry key="H1" value="225.0533439875167" />
+      <entry key="H2" value="289.6561799821177" />
+      <entry key="H4" value="329.68232578961164" />
+      <entry key="D1" value="367.80143926656166" />
+      <entry key="W1" value="374.8164562335809" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -239,7 +291,8 @@
     <MESSAGE value="add a  ethod for GetRawCveRecordsAsync" />
     <MESSAGE value="keep the flow" />
     <MESSAGE value="reformat code" />
-    <option name="LAST_COMMIT_MESSAGE" value="reformat code" />
+    <MESSAGE value="edit launcgsetting config" />
+    <option name="LAST_COMMIT_MESSAGE" value="edit launcgsetting config" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

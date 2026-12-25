@@ -1,0 +1,23 @@
+using System.Globalization;
+
+namespace ThreatusionProj.Application.Common.Validation;
+
+public static class NvdDateRangeValidator
+{
+    public static bool TryParse(string? startDate, string? endDate, int? resultsPerPage,
+        out DateOnly start, out DateOnly end, out int count, out string error)
+    {
+        start = default;
+        end = default;
+        count = resultsPerPage ?? 10;
+        if (!DateOnly.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out start))
+        { error = "startDate must use yyyy-MM-dd format."; return false; }
+        if (!DateOnly.TryParseExact(endDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out end))
+        { error = "endDate must use yyyy-MM-dd format."; return false; }
+        if (start > end) { error = "Start date cannot be after end date."; return false; }
+        if (count < 1 || count > 2000) { error = "resultsPerPage must be between 1 and 2000."; return false; }
+        if (end.DayNumber - start.DayNumber > 120) { error = "The date range cannot exceed 120 days."; return false; }
+        error = string.Empty;
+        return true;
+    }
+}

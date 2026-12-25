@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ThreatusionProj.Models;
+namespace ThreatusionProj.Infrastructure.ExternalServices.Nvd.Models;
 
 public sealed class NvdResponse
 {

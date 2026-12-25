@@ -1,27 +1,37 @@
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using ThreatusionProj.Application;
+using ThreatusionProj.Application.Features.Vulnerabilities.Queries;
 
 namespace ThreatusionProj.Controllers;
 
 [ApiController]
 [Route("api/vulnerabilities")]
-public sealed class VulnerabilitiesController(
-    IQueryHandler<GetVulnerabilityQuery, VulnerabilityDto?> getHandler,
-    IQueryHandler<ListVulnerabilitiesQuery, PagedVulnerabilitiesDto> listHandler) : ControllerBase
+public class VulnerabilitiesController : ControllerBase
 {
-    [HttpGet("{cveId}")]
-    public async Task<ActionResult<VulnerabilityDto>> Get(string cveId, CancellationToken cancellationToken)
+    private readonly ISender _sender;
+
+    public VulnerabilitiesController(ISender sender)
     {
-        var result = await getHandler.Handle(new GetVulnerabilityQuery(cveId), cancellationToken);
-        return result is null ? NotFound() : Ok(result);
+        _sender = sender;
+    }
+
+    [HttpGet("{cveId}")]
+    public async Task<IActionResult> Get(string cveId, CancellationToken cancellationToken)
+    {
+        var query = new GetVulnerabilityQuery { CveId = cveId };
+        var result = await _sender.Send(query, cancellationToken);
+        if (result is null) return NotFound();
+        return Ok(result);
     }
 
     [HttpGet]
-    public async Task<ActionResult<PagedVulnerabilitiesDto>> List([FromQuery] int page = 1,
+    public async Task<IActionResult> List([FromQuery] int page = 1,
         [FromQuery] int pageSize = 50, CancellationToken cancellationToken = default)
     {
         if (page < 1 || pageSize < 1 || pageSize > 200)
             return BadRequest(new { error = "page must be positive and pageSize must be between 1 and 200." });
-        return Ok(await listHandler.Handle(new ListVulnerabilitiesQuery(page, pageSize), cancellationToken));
+        var query = new ListVulnerabilitiesQuery { Page = page, PageSize = pageSize };
+        var result = await _sender.Send(query, cancellationToken);
+        return Ok(result);
     }
 }

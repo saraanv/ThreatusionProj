@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace ThreatusionProj.Models;
+namespace ThreatusionProj.Infrastructure.ExternalServices.Nvd.Models;
 
 public class NvdCveRecord
 {

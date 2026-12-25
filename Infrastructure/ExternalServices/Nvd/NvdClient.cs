@@ -1,9 +1,11 @@
 using System.Globalization;
 using System.Text.Json;
-using ThreatusionProj.Models;
+using ThreatusionProj.Infrastructure.ExternalServices.Nvd.Models;
+using ThreatusionProj.Application.DTOs.Nvd;
+using ThreatusionProj.Application.Interfaces.Services;
 using System.Linq;
 
-namespace ThreatusionProj.Services;
+namespace ThreatusionProj.Infrastructure.ExternalServices.Nvd;
 
 public class NvdClient : INvdClient
 {
@@ -195,6 +197,14 @@ public class NvdClient : INvdClient
             endDate,
             resultsPerPage);
 
+        return ParseCveDetails(response);
+    }
+
+    public async Task<IReadOnlyList<CveDetails>> GetPageAsync(
+        DateOnly startDate, DateOnly endDate, int resultsPerPage, CancellationToken cancellationToken)
+    {
+        var response = await GetRecentCvesAsModelAsync(
+            startDate, endDate, resultsPerPage, 0, cancellationToken);
         return ParseCveDetails(response);
     }
 

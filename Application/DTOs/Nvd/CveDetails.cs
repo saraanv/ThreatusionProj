@@ -1,5 +1,5 @@
 using System.Text.Json;
-namespace ThreatusionProj.Models;
+namespace ThreatusionProj.Application.DTOs.Nvd;
 
 public class CveDetails
 {
