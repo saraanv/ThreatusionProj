@@ -13,13 +13,22 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Entities/CisaKevEntry.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/CisaKevImportService.cs" afterDir="false" />
+    <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="reformat code">
+      <change afterPath="$PROJECT_DIR$/Application/Contracts.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Handlers.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Controllers/CisaKevController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Controllers/NvdController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Controllers/VulnerabilitiesController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Data/Repositories.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/ExternalClients.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/global.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Migrations/ThreatFusionDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/ThreatFusionDbContextModelSnapshot.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/CisaKevImportService.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/NvdClient.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/NvdImportService.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ThreatusionProj.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/ThreatusionProj.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,6 +37,9 @@
   </component>
   <component name="DpaMonitoringSettings">
     <option name="firstShow" value="false" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="24" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -43,12 +55,12 @@
     &quot;assignee&quot;: &quot;saraanv&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/saraanv/ThreatusionProj.git&quot;,
-    &quot;accountId&quot;: &quot;5140d4d5-30e5-4be4-b514-66ac8b581caf&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/saraanv/ThreatusionProj.git",
+    "accountId": "fe6a4e59-7540-4ed2-ac7f-30281f02f52c"
   }
-}</component>
+}]]></component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Entities/BaseEntity.cs" root0="FORCE_HIGHLIGHTING" />
@@ -64,7 +76,70 @@
     <setting file="file://$PROJECT_DIR$/models/NvdCveRecord.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/models/NvdResponse.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000305365705597" />
+      <entry key="MS500" value="1.1548809599585268" />
+      <entry key="S2" value="2.9432976510634905" />
+      <entry key="S5" value="7.7219191294919955" />
+      <entry key="S10" value="12.332430991808348" />
+      <entry key="S30" value="17.60473279135932" />
+      <entry key="S60" value="19.54486940498357" />
+      <entry key="M2" value="22.434083070298815" />
+      <entry key="M5" value="43.243640934121125" />
+      <entry key="M10" value="90.90937354807318" />
+      <entry key="M15" value="131.80464350180316" />
+      <entry key="M30" value="204.21147725387257" />
+      <entry key="H1" value="260.13689518475985" />
+      <entry key="H2" value="295.15886513143465" />
+      <entry key="H4" value="314.7920169369131" />
+      <entry key="D1" value="332.35046421748615" />
+      <entry key="W1" value="335.47574974791013" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9266108884784412" />
+      <entry key="MS500" value="1.1319553870989039" />
+      <entry key="S2" value="2.9125298896392167" />
+      <entry key="S5" value="7.687176970490435" />
+      <entry key="S10" value="12.306081107239278" />
+      <entry key="S30" value="17.592902861955416" />
+      <entry key="S60" value="19.538453818856855" />
+      <entry key="M2" value="22.43066813398723" />
+      <entry key="M5" value="43.24189972640813" />
+      <entry key="M10" value="90.90802080698919" />
+      <entry key="M15" value="131.8034480377809" />
+      <entry key="M30" value="204.2106118365557" />
+      <entry key="H1" value="260.13635730961937" />
+      <entry key="H2" value="295.15856301530613" />
+      <entry key="H4" value="314.791856546151" />
+      <entry key="D1" value="332.35043609171817" />
+      <entry key="W1" value="335.4757456944605" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2,
   &quot;fromUser&quot;: false
@@ -74,25 +149,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Project.ThreatusionProj.executor&quot;: &quot;Debug&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Project.ThreatusionProj.executor": "Debug",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="ThreatusionProj" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="$PROJECT_DIR$/bin/Debug/net8.0/ThreatusionProj.exe" />
@@ -134,6 +210,17 @@
   </component>
   <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="first commit" />
@@ -150,7 +237,8 @@
     <MESSAGE value="Saving in ThreatSources table" />
     <MESSAGE value="add a  ethod for GetRawCveRecordsAsync" />
     <MESSAGE value="keep the flow" />
-    <option name="LAST_COMMIT_MESSAGE" value="keep the flow" />
+    <MESSAGE value="reformat code" />
+    <option name="LAST_COMMIT_MESSAGE" value="reformat code" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

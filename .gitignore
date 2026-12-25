@@ -1,5 +1,8 @@
 bin/
+.idea/
 obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
+# Local secrets
+secrets.json

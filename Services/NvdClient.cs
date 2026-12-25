@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace ThreatusionProj.Services;
 
-public class NvdClient
+public class NvdClient : INvdClient
 {
     private readonly HttpClient _httpClient;
     private readonly IConfiguration _configuration;
@@ -21,9 +21,12 @@ public class NvdClient
     public async Task<string> GetRecentCvesAsync(
         DateOnly startDate,
         DateOnly endDate,
-        int resultsPerPage)
+        int resultsPerPage,
+        int startIndex = 0,
+        CancellationToken cancellationToken = default)
     {
         var apiKey = _configuration["Nvd:ApiKey"];
+        if (string.IsNullOrWhiteSpace(apiKey)) apiKey = _configuration["NVD_API_KEY"];
 
         if (string.IsNullOrWhiteSpace(apiKey))
         {
@@ -44,29 +47,32 @@ public class NvdClient
         var endpoint =
             $"cves/2.0?pubStartDate={start}" +
             $"&pubEndDate={end}" +
-            $"&resultsPerPage={resultsPerPage}";
+            $"&resultsPerPage={resultsPerPage}" +
+            $"&startIndex={startIndex}";
 
         using var request = new HttpRequestMessage(
             HttpMethod.Get, endpoint);
 
         request.Headers.Add("apiKey", apiKey);
 
-        using var response = await _httpClient.SendAsync(request);
+        using var response = await _httpClient.SendAsync(request, cancellationToken);
 
         response.EnsureSuccessStatusCode();
 
-        return await response.Content.ReadAsStringAsync();
+        return await response.Content.ReadAsStringAsync(cancellationToken);
     }
 
     public async Task<NvdResponse> GetRecentCvesAsModelAsync(
         DateOnly startDate,
         DateOnly endDate,
-        int resultsPerPage)
+        int resultsPerPage,
+        int startIndex = 0,
+        CancellationToken cancellationToken = default)
     {
         var json = await GetRecentCvesAsync(
             startDate,
             endDate,
-            resultsPerPage);
+            resultsPerPage, startIndex, cancellationToken);
 
         var result = JsonSerializer.Deserialize<NvdResponse>(json);
 
@@ -189,6 +195,12 @@ public class NvdClient
             endDate,
             resultsPerPage);
 
+        return ParseCveDetails(response);
+    }
+
+    private static List<CveDetails> ParseCveDetails(NvdResponse response)
+    {
+
         var results = new List<CveDetails>();
 
 
@@ -286,6 +298,20 @@ public class NvdClient
 
 
         return results;
+    }
+
+    public async Task<IReadOnlyList<CveDetails>> GetCveDetailsAsync(
+        DateOnly startDate, DateOnly endDate, int resultsPerPage, CancellationToken cancellationToken)
+    {
+        var all = new List<CveDetails>();
+        for (var index = 0; ; index += resultsPerPage)
+        {
+            var response = await GetRecentCvesAsModelAsync(startDate, endDate, resultsPerPage, index, cancellationToken);
+            all.AddRange(ParseCveDetails(response));
+            if (response.Vulnerabilities.Count == 0 || index + response.Vulnerabilities.Count >= response.TotalResults)
+                break;
+        }
+        return all;
     }
 
 
