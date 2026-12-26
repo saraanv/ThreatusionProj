@@ -14,60 +14,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Application/Common/Validation/NvdDateRangeValidator.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaImportResultDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaKevFeed.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaKevRecord.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/CveDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/NvdConfigurationDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/NvdImportResultDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Vulnerabilities/PagedVulnerabilitiesDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Vulnerabilities/VulnerabilityDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Vulnerabilities/VulnerabilityDtoMapper.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DependencyInjection.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/CisaKev/Commands/ImportCisaKevCommand.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/CisaKev/Commands/ImportCisaKevCommandHandler.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommand.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdConfigurationQuery.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdConfigurationQueryHandler.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQuery.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQueryHandler.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Vulnerabilities/Queries/GetVulnerabilityQuery.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Vulnerabilities/Queries/GetVulnerabilityQueryHandler.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Vulnerabilities/Queries/ListVulnerabilitiesQuery.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Features/Vulnerabilities/Queries/ListVulnerabilitiesQueryHandler.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ICisaKevRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/IThreatSourceRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/IUnitOfWork.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/IVulnerabilityRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Services/ICisaKevClient.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Data/DependencyInjection.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/CisaKev/CisaKevClient.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/CisaKevRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/ThreatSourceRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/UnitOfWork.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/VulnerabilityRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WebApi/ApplicationBuilderExtensions.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Contracts.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Handlers.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/CisaKevController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/CisaKevController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DependencyInjection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Controllers/NvdController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/NvdController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/VulnerabilitiesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/VulnerabilitiesController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/Repositories.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/CisaKev/CisaKevClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/CisaKev/CisaKevClient.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/ExternalClients.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ThreatusionProj.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/ThreatusionProj.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/CveDetails.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/CveDetails.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/NvdCveRecord.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/Models/NvdCveRecord.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/NvdResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/Models/NvdResponse.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -78,7 +33,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="24" />
+    <option name="cachedIndexableFilesCount" value="32" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -94,12 +49,12 @@
     &quot;assignee&quot;: &quot;saraanv&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/saraanv/ThreatusionProj.git",
-    "accountId": "fe6a4e59-7540-4ed2-ac7f-30281f02f52c"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/saraanv/ThreatusionProj.git&quot;,
+    &quot;accountId&quot;: &quot;fe6a4e59-7540-4ed2-ac7f-30281f02f52c&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Entities/BaseEntity.cs" root0="FORCE_HIGHLIGHTING" />
@@ -120,23 +75,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0008098827098444" />
-      <entry key="MS500" value="1.254728190101509" />
-      <entry key="S2" value="2.3228386359561934" />
-      <entry key="S5" value="3.426163623380851" />
-      <entry key="S10" value="4.084519530581882" />
-      <entry key="S30" value="4.660021008325069" />
-      <entry key="S60" value="4.833187929151365" />
-      <entry key="M2" value="5.383697330498502" />
-      <entry key="M5" value="12.104192560033274" />
-      <entry key="M10" value="33.347239358700406" />
-      <entry key="M15" value="61.91444798316545" />
-      <entry key="M30" value="139.86827158051003" />
-      <entry key="H1" value="225.05386249581073" />
-      <entry key="H2" value="289.65650415317066" />
-      <entry key="H4" value="329.68250789137466" />
-      <entry key="D1" value="367.8014727859049" />
-      <entry key="W1" value="374.81646110526896" />
+      <entry key="MS100" value="1.2862177548559723" />
+      <entry key="MS500" value="2.809427547309278" />
+      <entry key="S2" value="5.42998194880871" />
+      <entry key="S5" value="8.013954815821158" />
+      <entry key="S10" value="9.63867895740945" />
+      <entry key="S30" value="11.10976092723459" />
+      <entry key="S60" value="11.540352876492134" />
+      <entry key="M2" value="11.766408091120685" />
+      <entry key="M5" value="11.905642124966707" />
+      <entry key="M10" value="11.96396542532506" />
+      <entry key="M15" value="12.269348713688085" />
+      <entry key="M30" value="21.735500712881603" />
+      <entry key="H1" value="71.41561686519019" />
+      <entry key="H2" value="160.83590750494022" />
+      <entry key="H4" value="248.32532243681993" />
+      <entry key="D1" value="359.94936689654645" />
+      <entry key="W1" value="383.85718048732355" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -158,23 +113,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9667078537491123" />
-      <entry key="MS500" value="1.2428147611780624" />
-      <entry key="S2" value="2.299551713607877" />
-      <entry key="S5" value="3.408714438329349" />
-      <entry key="S10" value="4.073657633194729" />
-      <entry key="S30" value="4.655820052165144" />
-      <entry key="S60" value="4.831002193690602" />
-      <entry key="M2" value="5.382517691283995" />
-      <entry key="M5" value="12.103453458133123" />
-      <entry key="M10" value="33.3465369895803" />
-      <entry key="M15" value="61.913721819359274" />
-      <entry key="M30" value="139.8675809595584" />
-      <entry key="H1" value="225.0533439875167" />
-      <entry key="H2" value="289.6561799821177" />
-      <entry key="H4" value="329.68232578961164" />
-      <entry key="D1" value="367.80143926656166" />
-      <entry key="W1" value="374.8164562335809" />
+      <entry key="MS100" value="1.1326290874796223" />
+      <entry key="MS500" value="2.4957461292167618" />
+      <entry key="S2" value="5.228476194129875" />
+      <entry key="S5" value="7.913531234051327" />
+      <entry key="S10" value="9.584223495472516" />
+      <entry key="S30" value="11.090529054335326" />
+      <entry key="S60" value="11.53059131403065" />
+      <entry key="M2" value="11.761490010270688" />
+      <entry key="M5" value="11.90366582176117" />
+      <entry key="M10" value="11.96297551385354" />
+      <entry key="M15" value="12.26868506285035" />
+      <entry key="M30" value="21.735122333982456" />
+      <entry key="H1" value="71.4153147999538" />
+      <entry key="H2" value="160.83565834037248" />
+      <entry key="H4" value="248.3251506029028" />
+      <entry key="D1" value="359.9493283031189" />
+      <entry key="W1" value="383.8571746707659" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -186,26 +141,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.ThreatusionProj.executor": "Debug",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.ThreatusionProj.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Project.ThreatusionProj">
     <configuration name="ThreatusionProj" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="$PROJECT_DIR$/bin/Debug/net8.0/ThreatusionProj.exe" />
@@ -292,7 +247,8 @@
     <MESSAGE value="keep the flow" />
     <MESSAGE value="reformat code" />
     <MESSAGE value="edit launcgsetting config" />
-    <option name="LAST_COMMIT_MESSAGE" value="edit launcgsetting config" />
+    <MESSAGE value="REFACTOR THE BASEMENT OF PROJECT" />
+    <option name="LAST_COMMIT_MESSAGE" value="REFACTOR THE BASEMENT OF PROJECT" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

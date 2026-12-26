@@ -3,6 +3,7 @@ using System.Text.Json;
 using ThreatusionProj.Infrastructure.ExternalServices.Nvd.Models;
 using ThreatusionProj.Application.DTOs.Nvd;
 using ThreatusionProj.Application.Interfaces.Services;
+using ThreatusionProj.Infrastructure.ExternalServices;
 using System.Linq;
 
 namespace ThreatusionProj.Infrastructure.ExternalServices.Nvd;
@@ -11,13 +12,16 @@ public class NvdClient : INvdClient
 {
     private readonly HttpClient _httpClient;
     private readonly IConfiguration _configuration;
+    private readonly ILogger<NvdClient> _logger;
 
     public NvdClient(
         HttpClient httpClient,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        ILogger<NvdClient> logger)
     {
         _httpClient = httpClient;
         _configuration = configuration;
+        _logger = logger;
     }
 
     public async Task<string> GetRecentCvesAsync(
@@ -52,12 +56,12 @@ public class NvdClient : INvdClient
             $"&resultsPerPage={resultsPerPage}" +
             $"&startIndex={startIndex}";
 
-        using var request = new HttpRequestMessage(
-            HttpMethod.Get, endpoint);
-
-        request.Headers.Add("apiKey", apiKey);
-
-        using var response = await _httpClient.SendAsync(request, cancellationToken);
+        using var response = await HttpRetrySender.SendAsync(_httpClient, () =>
+        {
+            var request = new HttpRequestMessage(HttpMethod.Get, endpoint);
+            request.Headers.Add("apiKey", apiKey);
+            return request;
+        }, _configuration.GetValue("Ingestion:Http:MaximumAttempts", 3), _logger, cancellationToken);
 
         response.EnsureSuccessStatusCode();
 
@@ -206,6 +210,15 @@ public class NvdClient : INvdClient
         var response = await GetRecentCvesAsModelAsync(
             startDate, endDate, resultsPerPage, 0, cancellationToken);
         return ParseCveDetails(response);
+    }
+
+    public async Task<NvdPageDto> GetPageAtIndexAsync(DateOnly startDate, DateOnly endDate,
+        int resultsPerPage, int startIndex, CancellationToken cancellationToken)
+    {
+        var response = await GetRecentCvesAsModelAsync(startDate, endDate,
+            resultsPerPage, startIndex, cancellationToken);
+        return new NvdPageDto { StartIndex = response.StartIndex,
+            TotalResults = response.TotalResults, Cves = ParseCveDetails(response) };
     }
 
     private static List<CveDetails> ParseCveDetails(NvdResponse response)

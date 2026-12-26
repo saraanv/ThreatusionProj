@@ -11,10 +11,12 @@ namespace ThreatusionProj.Controllers;
 public class NvdController : ControllerBase
 {
     private readonly ISender _sender;
+    private readonly IConfiguration _configuration;
 
-    public NvdController(ISender sender)
+    public NvdController(ISender sender, IConfiguration configuration)
     {
         _sender = sender;
+        _configuration = configuration;
     }
 
     [HttpGet("config-test")]
@@ -56,5 +58,26 @@ public class NvdController : ControllerBase
         }
         catch (HttpRequestException) { return Problem(title: "Failed to retrieve data from NVD", statusCode: 502); }
         catch (InvalidOperationException) { return Problem(title: "NVD configuration error", statusCode: 500); }
+    }
+
+    [HttpPost("import/bulk")]
+    public async Task<IActionResult> ImportBulk([FromQuery] string? startDate, [FromQuery] string? endDate,
+        [FromQuery] int? resultsPerPage, [FromQuery] int? maxPages, CancellationToken cancellationToken)
+    {
+        if (!NvdDateRangeValidator.TryParse(startDate, endDate, resultsPerPage,
+            out var start, out var end, out var count, out var error))
+            return BadRequest(new { error });
+        var configuredMaximum = Math.Max(1, _configuration.GetValue("Ingestion:Nvd:MaximumPages", 1000));
+        var requestedMaximum = maxPages ?? 10;
+        if (requestedMaximum < 1 || requestedMaximum > configuredMaximum)
+            return BadRequest(new { error = $"maxPages must be between 1 and {configuredMaximum}." });
+        try
+        {
+            var command = new ImportNvdBulkCommand { StartDate = start, EndDate = end,
+                ResultsPerPage = count, MaxPages = requestedMaximum };
+            var result = await _sender.Send(command, cancellationToken);
+            return Ok(result);
+        }
+        catch (HttpRequestException) { return Problem(title: "Failed to retrieve data from NVD", statusCode: 502); }
     }
 }

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using ThreatusionProj.Application.Interfaces.Services;
 using ThreatusionProj.Application.DTOs.CisaKev;
+using ThreatusionProj.Infrastructure.ExternalServices;
 
 namespace ThreatusionProj.Infrastructure.ExternalServices.CisaKev;
 
@@ -8,15 +9,21 @@ public class CisaKevClient : ICisaKevClient
 {
     private const string FeedUrl = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
     private readonly HttpClient _httpClient;
+    private readonly IConfiguration _configuration;
+    private readonly ILogger<CisaKevClient> _logger;
 
-    public CisaKevClient(HttpClient httpClient)
+    public CisaKevClient(HttpClient httpClient, IConfiguration configuration, ILogger<CisaKevClient> logger)
     {
         _httpClient = httpClient;
+        _configuration = configuration;
+        _logger = logger;
     }
 
     public async Task<CisaKevFeed> GetFeedAsync(CancellationToken cancellationToken)
     {
-        using var response = await _httpClient.GetAsync(FeedUrl, cancellationToken);
+        using var response = await HttpRetrySender.SendAsync(_httpClient,
+            () => new HttpRequestMessage(HttpMethod.Get, FeedUrl),
+            _configuration.GetValue("Ingestion:Http:MaximumAttempts", 3), _logger, cancellationToken);
         response.EnsureSuccessStatusCode();
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
         using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);

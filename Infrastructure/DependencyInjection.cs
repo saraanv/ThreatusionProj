@@ -8,7 +8,7 @@ namespace ThreatusionProj.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddScoped<IVulnerabilityRepository, VulnerabilityRepository>();
         services.AddScoped<IThreatSourceRepository, ThreatSourceRepository>();
@@ -18,8 +18,14 @@ public static class DependencyInjection
         services.AddHttpClient<INvdClient, NvdClient>(client =>
         {
             client.BaseAddress = new Uri("https://services.nvd.nist.gov/rest/json/");
+            client.Timeout = TimeSpan.FromSeconds(Math.Clamp(
+                configuration.GetValue("Ingestion:Nvd:RequestTimeoutSeconds", 30), 1, 300));
         });
-        services.AddHttpClient<ICisaKevClient, CisaKevClient>();
+        services.AddHttpClient<ICisaKevClient, CisaKevClient>(client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(Math.Clamp(
+                configuration.GetValue("Ingestion:CisaKev:RequestTimeoutSeconds", 60), 1, 300));
+        });
         return services;
     }
 }
