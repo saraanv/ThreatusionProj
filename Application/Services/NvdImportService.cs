@@ -88,7 +88,7 @@ public class NvdImportService : INvdImportService
         {
             if (string.IsNullOrWhiteSpace(cve.Id) || cve.RawJson.ValueKind != JsonValueKind.Object ||
                 !DateTime.TryParse(cve.Published, CultureInfo.InvariantCulture,
-                    DateTimeStyles.RoundtripKind, out var published))
+                    DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var published))
             {
                 result.Skipped++;
                 continue;

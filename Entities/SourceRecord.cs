@@ -6,7 +6,7 @@ public class SourceRecord
 
     public int ThreatSourceId { get; set; }
 
-    public int VulnerabilityId { get; set; }
+    public int? VulnerabilityId { get; set; }
 
     public string ExternalRecordId { get; set; } = string.Empty;
 
@@ -18,5 +18,5 @@ public class SourceRecord
 
     public ThreatSource ThreatSource { get; set; } = null!;
 
-    public Vulnerability Vulnerability { get; set; } = null!;
+    public Vulnerability? Vulnerability { get; set; }
 }

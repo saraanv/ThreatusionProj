@@ -17,6 +17,7 @@ public class ThreatFusionDbContext : DbContext
 
     public DbSet<SourceRecord> SourceRecords => Set<SourceRecord>();
     public DbSet<CisaKevEntry> CisaKevEntries => Set<CisaKevEntry>();
+    public DbSet<IngestionRun> IngestionRuns => Set<IngestionRun>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -44,6 +45,10 @@ public class ThreatFusionDbContext : DbContext
 
             entity.Property(v => v.RegTime)
                 .HasColumnType("time");
+            entity.Property(v => v.Published)
+                .HasColumnType("timestamp with time zone");
+            entity.Property(v => v.DeletedAt)
+                .HasColumnType("timestamp with time zone");
         });
 
 
@@ -66,7 +71,7 @@ public class ThreatFusionDbContext : DbContext
                 .HasMaxLength(500);
 
             entity.Property(x => x.CreatedAtUtc)
-                .HasColumnType("datetimeoffset");
+                .HasColumnType("timestamp with time zone");
         });
 
         
@@ -79,11 +84,11 @@ public class ThreatFusionDbContext : DbContext
                 .IsRequired();
 
             entity.Property(x => x.RetrievedAtUtc)
-                .HasColumnType("datetimeoffset")
+                .HasColumnType("timestamp with time zone")
                 .IsRequired();
 
             entity.Property(x => x.PayloadJson)
-                .HasColumnType("nvarchar(max)")
+                .HasColumnType("text")
                 .IsRequired();
 
             entity.Property(x => x.PayloadHash)
@@ -112,6 +117,27 @@ public class ThreatFusionDbContext : DbContext
                 x.VulnerabilityId,
                 x.RetrievedAtUtc
             });
+        });
+
+        modelBuilder.Entity<CisaKevEntry>(entity =>
+        {
+            entity.Property(x => x.DateAdded).HasColumnType("date");
+            entity.Property(x => x.DueDate).HasColumnType("date");
+            entity.Property(x => x.RetrievedAtUtc).HasColumnType("timestamp with time zone");
+        });
+
+        modelBuilder.Entity<IngestionRun>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.HasOne(x => x.ThreatSource)
+                .WithMany()
+                .HasForeignKey(x => x.ThreatSourceId)
+                .OnDelete(DeleteBehavior.Restrict);
+            entity.Property(x => x.StartedAtUtc).HasColumnType("timestamp with time zone").IsRequired();
+            entity.Property(x => x.CompletedAtUtc).HasColumnType("timestamp with time zone");
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
+            entity.Property(x => x.SanitizedErrorMessage).HasMaxLength(500);
+            entity.HasIndex(x => new { x.ThreatSourceId, x.StartedAtUtc });
         });
     }
 }

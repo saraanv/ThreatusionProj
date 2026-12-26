@@ -15,14 +15,18 @@
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DependencyInjection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/NvdController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/NvdController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/CisaKev/CisaKevClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/CisaKev/CisaKevClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Services/NvdImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/NvdImportService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/DependencyInjection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Entities/SourceRecord.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Entities/SourceRecord.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/20261203152320_InitialCreate.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/20261203152320_InitialCreate.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/20261204095719_AddThreatSourcesAndSourceRecords.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/20261204095719_AddThreatSourcesAndSourceRecords.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/20261205195250_AddCisaKevEntries.Designer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/20261205195250_AddCisaKevEntries.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/ThreatFusionDbContextModelSnapshot.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/ThreatusionProj.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/ThreatusionProj.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,7 +37,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="32" />
+    <option name="cachedIndexableFilesCount" value="31" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
