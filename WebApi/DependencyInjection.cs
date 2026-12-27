@@ -7,6 +7,8 @@ public static class DependencyInjection
         services.AddControllers();
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();
+        services.AddExceptionHandler<ApiExceptionHandler>();
+        services.AddProblemDetails();
         return services;
     }
 }

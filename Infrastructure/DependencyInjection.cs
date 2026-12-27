@@ -15,6 +15,7 @@ public static class DependencyInjection
         services.AddScoped<ISourceRecordRepository, SourceRecordRepository>();
         services.AddScoped<ICisaKevRepository, CisaKevRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IIngestionRunRepository, IngestionRunRepository>();
         services.AddHttpClient<INvdClient, NvdClient>(client =>
         {
             client.BaseAddress = new Uri("https://services.nvd.nist.gov/rest/json/");

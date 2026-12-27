@@ -16,9 +16,12 @@ public class CisaKevController : ControllerBase
     }
 
     [HttpPost("import")]
-    public async Task<IActionResult> Import(CancellationToken cancellationToken)
+    public async Task<IActionResult> Import([FromQuery] int limit = 1,
+        CancellationToken cancellationToken = default)
     {
-        var command = new ImportCisaKevCommand();
+        if (limit < 1 || limit > 200)
+            return BadRequest(new { error = "limit must be between 1 and 200." });
+        var command = new ImportCisaKevCommand { Limit = limit };
         var result = await _sender.Send(command, cancellationToken);
         return Ok(result);
     }

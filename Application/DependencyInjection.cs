@@ -10,6 +10,9 @@ public static class DependencyInjection
     {
         services.AddMediatR(configuration => configuration.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
         services.AddScoped<INvdImportService, NvdImportService>();
+        services.AddScoped<NvdSinglePageImportService>();
+        services.AddScoped<CisaKevImportService>();
+        services.AddScoped<IngestionRunTracker>();
         return services;
     }
 }

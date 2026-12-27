@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using ThreatusionProj.Application.Common.Validation;
+using ThreatusionProj.Application.Common.Exceptions;
 using ThreatusionProj.Application.Features.Nvd.Commands;
 using ThreatusionProj.Application.Features.Nvd.Queries;
 
@@ -12,11 +13,13 @@ public class NvdController : ControllerBase
 {
     private readonly ISender _sender;
     private readonly IConfiguration _configuration;
+    private readonly ILogger<NvdController> _logger;
 
-    public NvdController(ISender sender, IConfiguration configuration)
+    public NvdController(ISender sender, IConfiguration configuration, ILogger<NvdController> logger)
     {
         _sender = sender;
         _configuration = configuration;
+        _logger = logger;
     }
 
     [HttpGet("config-test")]
@@ -40,24 +43,39 @@ public class NvdController : ControllerBase
             return Ok(result);
         }
         catch (HttpRequestException) { return Problem(title: "Failed to retrieve data from NVD", statusCode: 502); }
-        catch (InvalidOperationException) { return Problem(title: "NVD configuration error", statusCode: 500); }
     }
 
     [HttpPost("import")]
-    public async Task<IActionResult> Import([FromQuery] string? startDate, [FromQuery] string? endDate,
-        [FromQuery] int? resultsPerPage, CancellationToken cancellationToken)
+    public async Task<IActionResult> Import(
+        [FromQuery] string? startDate,
+        [FromQuery] string? endDate,
+        [FromQuery] int? resultsPerPage,
+        CancellationToken cancellationToken)
     {
-        if (!NvdDateRangeValidator.TryParse(startDate, endDate, resultsPerPage,
-            out var start, out var end, out var count, out var error))
-            return BadRequest(new { error });
-        try
+        if (!NvdDateRangeValidator.TryParse(
+                startDate,
+                endDate,
+                resultsPerPage,
+                out var start,
+                out var end,
+                out var count,
+                out var error))
         {
-            var command = new ImportNvdCommand { StartDate = start, EndDate = end, ResultsPerPage = count };
-            var result = await _sender.Send(command, cancellationToken);
-            return Ok(result);
+            return BadRequest(new { error });
         }
-        catch (HttpRequestException) { return Problem(title: "Failed to retrieve data from NVD", statusCode: 502); }
-        catch (InvalidOperationException) { return Problem(title: "NVD configuration error", statusCode: 500); }
+
+        var command = new ImportNvdCommand
+        {
+            StartDate = start,
+            EndDate = end,
+            ResultsPerPage = count
+        };
+
+        var result = await _sender.Send(
+            command,
+            cancellationToken);
+
+        return Ok(result);
     }
 
     [HttpPost("import/bulk")]

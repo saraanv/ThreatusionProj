@@ -3,6 +3,7 @@ namespace ThreatusionProj.Application.DTOs.CisaKev;
 public class CisaKevRecord
 {
     public string CveId { get; set; } = string.Empty;
+    public string RawJson { get; set; } = string.Empty;
     public string VendorProject { get; set; } = string.Empty;
     public string Product { get; set; } = string.Empty;
     public string VulnerabilityName { get; set; } = string.Empty;

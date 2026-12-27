@@ -3,6 +3,7 @@ using System.Text.Json;
 using ThreatusionProj.Infrastructure.ExternalServices.Nvd.Models;
 using ThreatusionProj.Application.DTOs.Nvd;
 using ThreatusionProj.Application.Interfaces.Services;
+using ThreatusionProj.Application.Common.Exceptions;
 using ThreatusionProj.Infrastructure.ExternalServices;
 using System.Linq;
 
@@ -36,7 +37,7 @@ public class NvdClient : INvdClient
 
         if (string.IsNullOrWhiteSpace(apiKey))
         {
-            throw new InvalidOperationException(
+            throw new NvdConfigurationException(
                 "NVD API Key is not configured.");
         }
 

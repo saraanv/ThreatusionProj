@@ -37,6 +37,11 @@ public class CisaKevRepository : ICisaKevRepository
         return await _context.CisaKevEntries.AnyAsync(x => x.CveId == cveId, cancellationToken);
     }
 
+    public async Task<CisaKevEntry?> GetByCveIdAsync(string cveId, CancellationToken cancellationToken)
+    {
+        return await _context.CisaKevEntries.AsNoTracking().SingleOrDefaultAsync(x => x.CveId == cveId, cancellationToken);
+    }
+
     public async Task<HashSet<string>> GetKnownExploitedIdsAsync(IReadOnlyCollection<string> cveIds, CancellationToken cancellationToken)
     {
         var ids = await _context.CisaKevEntries.AsNoTracking().Where(x => cveIds.Contains(x.CveId))

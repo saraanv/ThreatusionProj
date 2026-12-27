@@ -20,6 +20,9 @@
 
     <ItemGroup>
       <Compile Remove="Migrations/SqlServer/**/*.cs" />
+      <Compile Remove="tests/**/*.cs" />
+      <Content Remove="tests/**" />
+      <None Remove="tests/**" />
     </ItemGroup>
 
 </Project>

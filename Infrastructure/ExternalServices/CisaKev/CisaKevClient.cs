@@ -28,17 +28,28 @@ public class CisaKevClient : ICisaKevClient
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
         using var document = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
         var root = document.RootElement;
+        if (root.ValueKind != JsonValueKind.Object ||
+            !root.TryGetProperty("catalogVersion", out var version) || version.ValueKind != JsonValueKind.String ||
+            !root.TryGetProperty("vulnerabilities", out var vulnerabilities) ||
+            vulnerabilities.ValueKind != JsonValueKind.Array)
+            throw new InvalidOperationException("CISA KEV returned an invalid catalog.");
         var records = new List<CisaKevRecord>();
-        foreach (var item in root.GetProperty("vulnerabilities").EnumerateArray())
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in vulnerabilities.EnumerateArray())
         {
+            if (item.ValueKind != JsonValueKind.Object)
+                throw new InvalidOperationException("CISA KEV returned an invalid vulnerability.");
             var cveId = ReadString(item, "cveID");
-            if (string.IsNullOrWhiteSpace(cveId)) continue;
+            cveId = cveId.Trim().ToUpperInvariant();
+            if (string.IsNullOrWhiteSpace(cveId) || !seen.Add(cveId))
+                throw new InvalidOperationException("CISA KEV returned an invalid or repeated CVE identifier.");
             if (!DateOnly.TryParse(ReadString(item, "dateAdded"), out var dateAdded) ||
-                !DateOnly.TryParse(ReadString(item, "dueDate"), out var dueDate)) continue;
+                !DateOnly.TryParse(ReadString(item, "dueDate"), out var dueDate))
+                throw new InvalidOperationException("CISA KEV returned invalid catalog dates.");
             var cwes = item.TryGetProperty("cwes", out var cweArray) && cweArray.ValueKind == JsonValueKind.Array
                 ? string.Join(", ", cweArray.EnumerateArray().Select(x => x.GetString())
                     .Where(x => !string.IsNullOrWhiteSpace(x))) : string.Empty;
-            records.Add(new CisaKevRecord { CveId = cveId, VendorProject = ReadString(item, "vendorProject"),
+            records.Add(new CisaKevRecord { CveId = cveId.Trim().ToUpperInvariant(), RawJson = item.GetRawText(), VendorProject = ReadString(item, "vendorProject"),
                 Product = ReadString(item, "product"), VulnerabilityName = ReadString(item, "vulnerabilityName"),
                 DateAdded = dateAdded, ShortDescription = ReadString(item, "shortDescription"),
                 RequiredAction = ReadString(item, "requiredAction"), DueDate = dueDate,
