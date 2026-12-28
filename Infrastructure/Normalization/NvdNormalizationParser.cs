@@ -92,6 +92,32 @@ public sealed class NvdNormalizationParser : EvidenceParser
         });
     }
 
+    private static string? SsvcValue(EvidenceField data, EvidenceField[] options, string key, string label)
+    {
+        var values = new HashSet<string>(StringComparer.Ordinal);
+        void Collect(EvidenceField field)
+        {
+            var value = field.Text();
+            if (value == null) return;
+            if (value.Length > 100 || value.Contains('\0'))
+            {
+                field.Warn("Invalid SSVC option text.");
+                return;
+            }
+            if (!values.Add(value)) field.Warn("Duplicate SSVC option.");
+        }
+
+        Collect(data[key]);
+        foreach (var option in options)
+        {
+            Collect(option[key]);
+            Collect(option[label]);
+        }
+        if (values.Count <= 1) return values.SingleOrDefault();
+        data.Warn($"Conflicting SSVC values for {key}. Field left unset.");
+        return null;
+    }
+
     private static void Ssvc(EvidenceField item, long id, List<object> rows)
     {
         var data = item["ssvcData"];
@@ -101,19 +127,16 @@ public sealed class NvdNormalizationParser : EvidenceParser
             item.Warn("Invalid SSVC data.");
             return;
         }
+        var options = data["options"].Items().ToArray();
         var row = new VulnerabilitySsvcAssessment
         {
             SourceRecordId = id, EvidencePath = item.Path, Contributor = item["source"].Text(),
             AssessmentVersion = data["version"].Text(), AssessedAtUtc = data["timestamp"].Timestamp(),
-            Role = data["role"].Text(), Exploitation = data["exploitation"].Text(),
-            Automatable = data["automatable"].Text(), TechnicalImpact = data["technicalImpact"].Text()
+            Role = data["role"].Text(),
+            Exploitation = SsvcValue(data, options, "exploitation", "Exploitation"),
+            Automatable = SsvcValue(data, options, "automatable", "Automatable"),
+            TechnicalImpact = SsvcValue(data, options, "technicalImpact", "Technical Impact")
         };
-        foreach (var option in data["options"].Items())
-        {
-            row.Exploitation ??= option["Exploitation"].Text();
-            row.Automatable ??= option["Automatable"].Text();
-            row.TechnicalImpact ??= option["Technical Impact"].Text();
-        }
         if (row.AssessmentVersion == null && row.AssessedAtUtc == null && row.Role == null &&
             row.Exploitation == null && row.Automatable == null && row.TechnicalImpact == null)
             item.Warn("No supported SSVC fields.");

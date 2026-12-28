@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddScoped<INormalizationRepository, NormalizationRepository>();
         services.AddScoped<IVulnerabilityRepository, VulnerabilityRepository>();
         services.AddScoped<IThreatSourceRepository, ThreatSourceRepository>();
+        services.AddScoped<INormalizedIntelligenceRepository, NormalizedIntelligenceRepository>();
         services.AddScoped<ISourceRecordRepository, SourceRecordRepository>();
         services.AddScoped<ICisaKevRepository, CisaKevRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();

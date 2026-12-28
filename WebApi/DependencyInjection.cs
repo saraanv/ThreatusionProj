@@ -6,7 +6,11 @@ public static class DependencyInjection
     {
         services.AddControllers();
         services.AddEndpointsApiExplorer();
-        services.AddSwaggerGen(options => options.OperationFilter<NormalizationOperationFilter>());
+        services.AddSwaggerGen(options =>
+        {
+            options.OperationFilter<NormalizationOperationFilter>();
+            options.OperationFilter<NormalizedReadOperationFilter>();
+        });
         services.AddExceptionHandler<ApiExceptionHandler>();
         services.AddProblemDetails();
         return services;

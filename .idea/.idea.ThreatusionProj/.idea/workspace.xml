@@ -15,12 +15,8 @@
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DependencyInjection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Normalization/NvdNormalizationParser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Normalization/NvdNormalizationParser.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -70,23 +66,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.941254370177592" />
-      <entry key="MS500" value="3.6126075790503878" />
-      <entry key="S2" value="6.358275123718728" />
-      <entry key="S5" value="10.379152658305992" />
-      <entry key="S10" value="14.047301195191473" />
-      <entry key="S30" value="18.15594730289253" />
-      <entry key="S60" value="19.49826690562654" />
-      <entry key="M2" value="20.22797698813664" />
-      <entry key="M5" value="20.68594676377775" />
-      <entry key="M10" value="20.84208510677524" />
-      <entry key="M15" value="20.89452493853594" />
-      <entry key="M30" value="20.947162966991478" />
-      <entry key="H1" value="20.973572619354986" />
-      <entry key="H2" value="21.062764585923144" />
-      <entry key="H4" value="26.42125677841415" />
-      <entry key="D1" value="213.7340508293072" />
-      <entry key="W1" value="376.7339661789215" />
+      <entry key="MS100" value="1.8636419647217846" />
+      <entry key="MS500" value="4.018801278329721" />
+      <entry key="S2" value="7.251853788854096" />
+      <entry key="S5" value="10.611335176962877" />
+      <entry key="S10" value="12.794093055024574" />
+      <entry key="S30" value="14.788869471763881" />
+      <entry key="S60" value="15.374437718080735" />
+      <entry key="M2" value="15.682038716984891" />
+      <entry key="M5" value="15.87154832393907" />
+      <entry key="M10" value="15.935586302551165" />
+      <entry key="M15" value="15.959374630278878" />
+      <entry key="M30" value="16.202106631117296" />
+      <entry key="H1" value="18.156328739097997" />
+      <entry key="H2" value="22.76507836906766" />
+      <entry key="H4" value="30.977072251568504" />
+      <entry key="D1" value="210.44553389381045" />
+      <entry key="W1" value="387.678023183261" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -108,23 +104,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.822064833619033" />
-      <entry key="MS500" value="3.5659724385526013" />
-      <entry key="S2" value="6.33483818786975" />
-      <entry key="S5" value="10.354795834688012" />
-      <entry key="S10" value="14.026488178717802" />
-      <entry key="S30" value="18.145509609467922" />
-      <entry key="S60" value="19.492456526459815" />
-      <entry key="M2" value="20.224909423015838" />
-      <entry key="M5" value="20.684678764812425" />
-      <entry key="M10" value="20.841444105027623" />
-      <entry key="M15" value="20.89409603489016" />
-      <entry key="M30" value="20.946947727299303" />
-      <entry key="H1" value="20.973464801834506" />
-      <entry key="H2" value="21.062710487619633" />
-      <entry key="H4" value="26.42122549601131" />
-      <entry key="D1" value="213.73402343820152" />
-      <entry key="W1" value="376.73395959374886" />
+      <entry key="MS100" value="1.7809568814128265" />
+      <entry key="MS500" value="3.971353693843783" />
+      <entry key="S2" value="7.228847730274311" />
+      <entry key="S5" value="10.597511596820915" />
+      <entry key="S10" value="12.785643643654645" />
+      <entry key="S30" value="14.785578560617372" />
+      <entry key="S60" value="15.372722170980685" />
+      <entry key="M2" value="15.681162496344216" />
+      <entry key="M5" value="15.871193284705212" />
+      <entry key="M10" value="15.935408013119394" />
+      <entry key="M15" value="15.959255550606" />
+      <entry key="M30" value="16.20204473176365" />
+      <entry key="H1" value="18.156287776567815" />
+      <entry key="H2" value="22.76504606305774" />
+      <entry key="H4" value="30.977047056122515" />
+      <entry key="D1" value="210.44550773111305" />
+      <entry key="W1" value="387.67801650882194" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -246,7 +242,8 @@
     <MESSAGE value="REFACTOR THE BASEMENT OF PROJECT" />
     <MESSAGE value="add supabase config" />
     <MESSAGE value="feat: implement reliable NVD and CISA KEV ingestion, evidence management, and intelligence APIs" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: implement reliable NVD and CISA KEV ingestion, evidence management, and intelligence APIs" />
+    <MESSAGE value="feat: implement multi-source vulnerability normalization engine and backfill APIs" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement multi-source vulnerability normalization engine and backfill APIs" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
