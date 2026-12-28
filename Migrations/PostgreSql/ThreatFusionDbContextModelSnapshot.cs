@@ -278,6 +278,650 @@ namespace ThreatusionProj.Migrations.PostgreSql
                     b.ToTable("Vulnerabilities");
                 });
 
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityAffectedProduct", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("CollectionUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Contributor")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("DefaultStatus")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("PackageName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Product")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Vendor")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Contributor");
+
+                    b.HasIndex("Product");
+
+                    b.HasIndex("SourceRecordId", "EvidencePath")
+                        .IsUnique();
+
+                    b.HasIndex("Vendor", "Product");
+
+                    b.ToTable("VulnerabilityAffectedProducts");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityAffectedVersion", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("AffectedProductId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("LessThan")
+                        .HasColumnType("text");
+
+                    b.Property<string>("LessThanOrEqual")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Status")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VersionType")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AffectedProductId", "EvidencePath")
+                        .IsUnique();
+
+                    b.ToTable("VulnerabilityAffectedVersions");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityAffectedVersionChange", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("AffectedVersionId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("AtVersion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("Status")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AffectedVersionId", "EvidencePath")
+                        .IsUnique();
+
+                    b.ToTable("VulnerabilityAffectedVersionChanges");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityConfiguration", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<bool?>("Negate")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Operator")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SourceRecordId", "EvidencePath")
+                        .IsUnique();
+
+                    b.ToTable("VulnerabilityConfigurations");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityConfigurationNode", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ConfigurationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<bool?>("Negate")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Operator")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<long?>("ParentNodeId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConfigurationId", "EvidencePath")
+                        .IsUnique();
+
+                    b.HasIndex("ConfigurationId", "ParentNodeId");
+
+                    b.ToTable("VulnerabilityConfigurationNodes");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityCpeMatch", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ConfigurationNodeId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Criteria")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Edition")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("Language")
+                        .HasColumnType("text");
+
+                    b.Property<string>("MatchCriteriaId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Other")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Part")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Product")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("SoftwareEdition")
+                        .HasColumnType("text");
+
+                    b.Property<string>("TargetHardware")
+                        .HasColumnType("text");
+
+                    b.Property<string>("TargetSoftware")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Update")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Vendor")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VersionEndExcluding")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VersionEndIncluding")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VersionStartExcluding")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VersionStartIncluding")
+                        .HasColumnType("text");
+
+                    b.Property<bool?>("Vulnerable")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Product");
+
+                    b.HasIndex("ConfigurationNodeId", "EvidencePath")
+                        .IsUnique();
+
+                    b.HasIndex("Vendor", "Product");
+
+                    b.ToTable("VulnerabilityCpeMatches");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityCveTag", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Contributor")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Tag")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Tag");
+
+                    b.HasIndex("SourceRecordId", "EvidencePath")
+                        .IsUnique();
+
+                    b.ToTable("VulnerabilityCveTags");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityCvssMetric", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AccessComplexity")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("AccessVector")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("AttackComplexity")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("AttackRequirements")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("AttackVector")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Authentication")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("AvailabilityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<decimal?>("BaseScore")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("numeric(4,2)");
+
+                    b.Property<string>("BaseSeverity")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("ConfidentialityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Contributor")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<decimal?>("ExploitabilityScore")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("numeric(4,2)");
+
+                    b.Property<decimal?>("ImpactScore")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("numeric(4,2)");
+
+                    b.Property<string>("IntegrityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("MetricType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("PrivilegesRequired")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Scope")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("SubsequentSystemAvailabilityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("SubsequentSystemConfidentialityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("SubsequentSystemIntegrityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("SupplementalMetrics")
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("UserInteraction")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("VectorString")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Version")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<string>("VulnerableSystemAvailabilityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("VulnerableSystemConfidentialityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("VulnerableSystemIntegrityImpact")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccessVector");
+
+                    b.HasIndex("AttackVector");
+
+                    b.HasIndex("BaseScore");
+
+                    b.HasIndex("BaseSeverity");
+
+                    b.HasIndex("Contributor");
+
+                    b.HasIndex("SourceRecordId", "EvidencePath")
+                        .IsUnique();
+
+                    b.HasIndex("Version", "BaseScore");
+
+                    b.ToTable("VulnerabilityCvssMetrics");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityReference", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Contributor")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UrlDigest")
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("text")
+                        .HasComputedColumnSql("md5(\"Url\")", true);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Contributor");
+
+                    b.HasIndex("SourceRecordId", "UrlDigest")
+                        .IsUnique()
+                        .HasFilter("\"Contributor\" IS NULL");
+
+                    b.HasIndex("SourceRecordId", "UrlDigest", "Contributor")
+                        .IsUnique()
+                        .HasFilter("\"Contributor\" IS NOT NULL");
+
+                    b.ToTable("VulnerabilityReferences");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityReferenceTag", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ReferenceId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Tag")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Tag");
+
+                    b.HasIndex("ReferenceId", "Tag")
+                        .IsUnique();
+
+                    b.ToTable("VulnerabilityReferenceTags");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilitySnapshotMetadata", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTimeOffset?>("LastModifiedUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SourceRecordId")
+                        .IsUnique();
+
+                    b.ToTable("VulnerabilitySnapshotMetadata");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilitySsvcAssessment", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTimeOffset?>("AssessedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("AssessmentVersion")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Automatable")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Contributor")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("Exploitation")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Role")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("TechnicalImpact")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Contributor");
+
+                    b.HasIndex("SourceRecordId", "EvidencePath")
+                        .IsUnique();
+
+                    b.ToTable("VulnerabilitySsvcAssessments");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityWeakness", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Contributor")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("CweId")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
+
+                    b.Property<string>("EvidencePath")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("Language")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("MetricType")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("OriginalValue")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Contributor");
+
+                    b.HasIndex("CweId");
+
+                    b.HasIndex("SourceRecordId", "EvidencePath")
+                        .IsUnique();
+
+                    b.ToTable("VulnerabilityWeaknesses");
+                });
+
             modelBuilder.Entity("ThreatusionProj.Entities.CisaKevEntry", b =>
                 {
                     b.HasOne("ThreatusionProj.Entities.Vulnerability", "Vulnerability")
@@ -314,6 +958,157 @@ namespace ThreatusionProj.Migrations.PostgreSql
                     b.Navigation("ThreatSource");
 
                     b.Navigation("Vulnerability");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityAffectedProduct", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithMany()
+                        .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityAffectedVersion", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.VulnerabilityAffectedProduct", "AffectedProduct")
+                        .WithMany()
+                        .HasForeignKey("AffectedProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AffectedProduct");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityAffectedVersionChange", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.VulnerabilityAffectedVersion", "AffectedVersion")
+                        .WithMany()
+                        .HasForeignKey("AffectedVersionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AffectedVersion");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityConfiguration", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithMany()
+                        .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityConfigurationNode", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.VulnerabilityConfiguration", "Configuration")
+                        .WithMany()
+                        .HasForeignKey("ConfigurationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ThreatusionProj.Entities.VulnerabilityConfigurationNode", "ParentNode")
+                        .WithMany()
+                        .HasForeignKey("ConfigurationId", "ParentNodeId")
+                        .HasPrincipalKey("ConfigurationId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Configuration");
+
+                    b.Navigation("ParentNode");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityCpeMatch", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.VulnerabilityConfigurationNode", "ConfigurationNode")
+                        .WithMany()
+                        .HasForeignKey("ConfigurationNodeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ConfigurationNode");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityCveTag", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithMany()
+                        .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityCvssMetric", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithMany()
+                        .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityReference", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithMany()
+                        .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityReferenceTag", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.VulnerabilityReference", "Reference")
+                        .WithMany()
+                        .HasForeignKey("ReferenceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Reference");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilitySnapshotMetadata", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithOne()
+                        .HasForeignKey("ThreatusionProj.Entities.VulnerabilitySnapshotMetadata", "SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilitySsvcAssessment", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithMany()
+                        .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityWeakness", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithMany()
+                        .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
                 });
 #pragma warning restore 612, 618
         }

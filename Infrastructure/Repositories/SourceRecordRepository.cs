@@ -24,6 +24,14 @@ public class SourceRecordRepository : ISourceRecordRepository
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 
+    public async Task<IReadOnlyList<SourceRecord>> GetNormalizationPageAsync(string? code, long after, int take,
+        CancellationToken token)
+    {
+        var query = _context.SourceRecords.AsNoTracking().Where(x => x.Id > after);
+        if (code != null) query = query.Where(x => x.ThreatSource.Code == code);
+        return await query.Include(x => x.ThreatSource).OrderBy(x => x.Id).Take(take).ToListAsync(token);
+    }
+
     public void Add(SourceRecord record)
     {
         _context.SourceRecords.Add(record);

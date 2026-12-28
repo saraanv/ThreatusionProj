@@ -19,9 +19,24 @@ public class ThreatFusionDbContext : DbContext
     public DbSet<CisaKevEntry> CisaKevEntries => Set<CisaKevEntry>();
     public DbSet<IngestionRun> IngestionRuns => Set<IngestionRun>();
 
+    public DbSet<VulnerabilityCvssMetric> VulnerabilityCvssMetrics => Set<VulnerabilityCvssMetric>();
+    public DbSet<VulnerabilityWeakness> VulnerabilityWeaknesses => Set<VulnerabilityWeakness>();
+    public DbSet<VulnerabilityReference> VulnerabilityReferences => Set<VulnerabilityReference>();
+    public DbSet<VulnerabilityReferenceTag> VulnerabilityReferenceTags => Set<VulnerabilityReferenceTag>();
+    public DbSet<VulnerabilityConfiguration> VulnerabilityConfigurations => Set<VulnerabilityConfiguration>();
+    public DbSet<VulnerabilityConfigurationNode> VulnerabilityConfigurationNodes => Set<VulnerabilityConfigurationNode>();
+    public DbSet<VulnerabilityCpeMatch> VulnerabilityCpeMatches => Set<VulnerabilityCpeMatch>();
+    public DbSet<VulnerabilityAffectedProduct> VulnerabilityAffectedProducts => Set<VulnerabilityAffectedProduct>();
+    public DbSet<VulnerabilityAffectedVersion> VulnerabilityAffectedVersions => Set<VulnerabilityAffectedVersion>();
+    public DbSet<VulnerabilityAffectedVersionChange> VulnerabilityAffectedVersionChanges => Set<VulnerabilityAffectedVersionChange>();
+    public DbSet<VulnerabilitySnapshotMetadata> VulnerabilitySnapshotMetadata => Set<VulnerabilitySnapshotMetadata>();
+    public DbSet<VulnerabilityCveTag> VulnerabilityCveTags => Set<VulnerabilityCveTag>();
+    public DbSet<VulnerabilitySsvcAssessment> VulnerabilitySsvcAssessments => Set<VulnerabilitySsvcAssessment>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ThreatFusionDbContext).Assembly);
 
         modelBuilder.Entity<Vulnerability>(entity =>
         {

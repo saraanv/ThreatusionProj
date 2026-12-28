@@ -15,29 +15,12 @@
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaImportResultDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaImportResultDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaKevRecord.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/CisaKev/CisaKevRecord.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DTOs/Nvd/NvdBulkImportResultDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/NvdBulkImportResultDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DTOs/Nvd/NvdImportResultDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Nvd/NvdImportResultDto.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Application/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DependencyInjection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/CisaKev/Commands/ImportCisaKevCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/CisaKev/Commands/ImportCisaKevCommand.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/CisaKev/Commands/ImportCisaKevCommandHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/CisaKev/Commands/ImportCisaKevCommandHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Repositories/ICisaKevRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ICisaKevRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Services/INvdImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Services/INvdImportService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Services/NvdImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/NvdImportService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/CisaKevController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/CisaKevController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/NvdController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/NvdController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/DependencyInjection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/CisaKev/CisaKevClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/CisaKev/CisaKevClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/CisaKevRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/CisaKevRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ThreatusionProj.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/ThreatusionProj.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WebApi/ApplicationBuilderExtensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WebApi/ApplicationBuilderExtensions.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -49,7 +32,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="31" />
+    <option name="cachedIndexableFilesCount" value="37" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -87,23 +70,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1677480886310798" />
-      <entry key="MS500" value="3.0187575051679527" />
-      <entry key="S2" value="5.413282046825715" />
-      <entry key="S5" value="6.290427286261348" />
-      <entry key="S10" value="6.631207235394222" />
-      <entry key="S30" value="6.873798978560941" />
-      <entry key="S60" value="6.936480438578327" />
-      <entry key="M2" value="6.968134667839466" />
-      <entry key="M5" value="6.987228433091956" />
-      <entry key="M10" value="6.993609969033284" />
-      <entry key="M15" value="6.995739034832686" />
-      <entry key="M30" value="6.997869044998234" />
-      <entry key="H1" value="6.998950499567205" />
-      <entry key="H2" value="7.075538096167605" />
-      <entry key="H4" value="12.430404317157874" />
-      <entry key="D1" value="199.75166691856373" />
-      <entry key="W1" value="362.7384830477707" />
+      <entry key="MS100" value="1.941254370177592" />
+      <entry key="MS500" value="3.6126075790503878" />
+      <entry key="S2" value="6.358275123718728" />
+      <entry key="S5" value="10.379152658305992" />
+      <entry key="S10" value="14.047301195191473" />
+      <entry key="S30" value="18.15594730289253" />
+      <entry key="S60" value="19.49826690562654" />
+      <entry key="M2" value="20.22797698813664" />
+      <entry key="M5" value="20.68594676377775" />
+      <entry key="M10" value="20.84208510677524" />
+      <entry key="M15" value="20.89452493853594" />
+      <entry key="M30" value="20.947162966991478" />
+      <entry key="H1" value="20.973572619354986" />
+      <entry key="H2" value="21.062764585923144" />
+      <entry key="H4" value="26.42125677841415" />
+      <entry key="D1" value="213.7340508293072" />
+      <entry key="W1" value="376.7339661789215" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -125,23 +108,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0959180450512052" />
-      <entry key="MS500" value="2.9634048403076103" />
-      <entry key="S2" value="5.3718242613336535" />
-      <entry key="S5" value="6.268639561276484" />
-      <entry key="S10" value="6.619238013474218" />
-      <entry key="S30" value="6.869547380223719" />
-      <entry key="S60" value="6.934320374345192" />
-      <entry key="M2" value="6.967045950440726" />
-      <entry key="M5" value="6.986790846256162" />
-      <entry key="M10" value="6.99339082434462" />
-      <entry key="M15" value="6.9955928602174815" />
-      <entry key="M30" value="6.997795918588582" />
-      <entry key="H1" value="6.998913926495259" />
-      <entry key="H2" value="7.0755196669729505" />
-      <entry key="H4" value="12.430390878936368" />
-      <entry key="D1" value="199.75164250152554" />
-      <entry key="W1" value="362.73847688771275" />
+      <entry key="MS100" value="1.822064833619033" />
+      <entry key="MS500" value="3.5659724385526013" />
+      <entry key="S2" value="6.33483818786975" />
+      <entry key="S5" value="10.354795834688012" />
+      <entry key="S10" value="14.026488178717802" />
+      <entry key="S30" value="18.145509609467922" />
+      <entry key="S60" value="19.492456526459815" />
+      <entry key="M2" value="20.224909423015838" />
+      <entry key="M5" value="20.684678764812425" />
+      <entry key="M10" value="20.841444105027623" />
+      <entry key="M15" value="20.89409603489016" />
+      <entry key="M30" value="20.946947727299303" />
+      <entry key="H1" value="20.973464801834506" />
+      <entry key="H2" value="21.062710487619633" />
+      <entry key="H4" value="26.42122549601131" />
+      <entry key="D1" value="213.73402343820152" />
+      <entry key="W1" value="376.73395959374886" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -153,27 +136,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.ThreatusionProj.executor": "Debug",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "XThreadsFramesViewSplitterKey": "0.47975078",
-    "cidr.known.project.marker": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.ThreatusionProj.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;XThreadsFramesViewSplitterKey&quot;: &quot;0.47975078&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Project.ThreatusionProj">
     <configuration name="ThreatusionProj" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="$PROJECT_DIR$/bin/Debug/net8.0/ThreatusionProj.exe" />
@@ -262,7 +245,8 @@
     <MESSAGE value="edit launcgsetting config" />
     <MESSAGE value="REFACTOR THE BASEMENT OF PROJECT" />
     <MESSAGE value="add supabase config" />
-    <option name="LAST_COMMIT_MESSAGE" value="add supabase config" />
+    <MESSAGE value="feat: implement reliable NVD and CISA KEV ingestion, evidence management, and intelligence APIs" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement reliable NVD and CISA KEV ingestion, evidence management, and intelligence APIs" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

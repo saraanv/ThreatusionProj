@@ -1,3 +1,5 @@
+using ThreatusionProj.Application.Normalization;
+using ThreatusionProj.Infrastructure.Normalization;
 using ThreatusionProj.Application.Interfaces.Repositories;
 using ThreatusionProj.Application.Interfaces.Services;
 using ThreatusionProj.Infrastructure.ExternalServices.CisaKev;
@@ -10,6 +12,9 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddSingleton<ISourceNormalizationParser, NvdNormalizationParser>();
+        services.AddSingleton<ISourceNormalizationParser, CisaKevNormalizationParser>();
+        services.AddScoped<INormalizationRepository, NormalizationRepository>();
         services.AddScoped<IVulnerabilityRepository, VulnerabilityRepository>();
         services.AddScoped<IThreatSourceRepository, ThreatSourceRepository>();
         services.AddScoped<ISourceRecordRepository, SourceRecordRepository>();
