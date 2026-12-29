@@ -177,7 +177,7 @@ public sealed class NormalizedReadTests : IAsyncLifetime
             "/api/evidence/0/normalized", "/api/vulnerabilities/invalid/normalized" })
             Assert.Equal(400, (int)(await _client.GetAsync(path)).StatusCode);
         var paths = (await Get("/swagger/v1/swagger.json")).GetProperty("paths");
-        Assert.Equal(24, paths.EnumerateObject().Sum(path => path.Value.EnumerateObject()
+        Assert.Equal(25, paths.EnumerateObject().Sum(path => path.Value.EnumerateObject()
             .Count(method => method.Name is "get" or "post")));
         foreach (var route in new[] { "/api/vulnerabilities/{cveId}/cvss", "/api/vulnerabilities/{cveId}/weaknesses", "/api/vulnerabilities/{cveId}/references", "/api/vulnerabilities/{cveId}/affected-products", "/api/vulnerabilities/{cveId}/configurations", "/api/vulnerabilities/{cveId}/tags", "/api/vulnerabilities/{cveId}/ssvc", "/api/vulnerabilities/{cveId}/snapshots", "/api/vulnerabilities/{cveId}/normalized", "/api/evidence/{id}/normalized" })
             Assert.True(paths.GetProperty(route).TryGetProperty("get", out _));

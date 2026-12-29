@@ -6,7 +6,8 @@ public static class HttpRetrySender
 {
     public static async Task<HttpResponseMessage> SendAsync(HttpClient client,
         Func<HttpRequestMessage> createRequest, int configuredAttempts, ILogger logger,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, Func<HttpStatusCode, bool>? retryStatus = null,
+        Func<HttpRequestException, bool>? retryTransport = null)
     {
         var attempts = Math.Clamp(configuredAttempts, 1, 5);
         for (var attempt = 1; attempt <= attempts; attempt++)
@@ -15,8 +16,8 @@ public static class HttpRetrySender
             {
                 using var request = createRequest();
                 var response = await client.SendAsync(request, cancellationToken);
-                var transient = response.StatusCode == HttpStatusCode.TooManyRequests ||
-                    (int)response.StatusCode >= 500;
+                var transient = retryStatus?.Invoke(response.StatusCode) ??
+                    (response.StatusCode == HttpStatusCode.TooManyRequests || (int)response.StatusCode >= 500);
                 if (!transient || attempt == attempts)
                 {
                     if (!response.IsSuccessStatusCode)
@@ -35,7 +36,8 @@ public static class HttpRetrySender
                 response.Dispose();
                 await Task.Delay(delay, cancellationToken);
             }
-            catch (HttpRequestException exception) when (attempt < attempts && !cancellationToken.IsCancellationRequested)
+            catch (HttpRequestException exception) when (attempt < attempts && !cancellationToken.IsCancellationRequested &&
+                (retryTransport?.Invoke(exception) ?? true))
             {
                 var delay = TimeSpan.FromSeconds(Math.Pow(2, attempt));
                 logger.LogWarning(exception, "External HTTP transport failed; retry {Attempt} after {Delay}",

@@ -32,6 +32,7 @@ public class ThreatFusionDbContext : DbContext
     public DbSet<VulnerabilitySnapshotMetadata> VulnerabilitySnapshotMetadata => Set<VulnerabilitySnapshotMetadata>();
     public DbSet<VulnerabilityCveTag> VulnerabilityCveTags => Set<VulnerabilityCveTag>();
     public DbSet<VulnerabilitySsvcAssessment> VulnerabilitySsvcAssessments => Set<VulnerabilitySsvcAssessment>();
+    public DbSet<VulnerabilityEpssScore> VulnerabilityEpssScores => Set<VulnerabilityEpssScore>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

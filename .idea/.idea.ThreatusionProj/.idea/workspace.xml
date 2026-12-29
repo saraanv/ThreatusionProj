@@ -15,9 +15,11 @@
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Normalization/NvdNormalizationParser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Normalization/NvdNormalizationParser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/HttpRetrySender.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/HttpRetrySender.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/NormalizedReadTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/NormalizedReadTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,7 +30,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="37" />
+    <option name="cachedIndexableFilesCount" value="50" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -243,7 +245,8 @@
     <MESSAGE value="add supabase config" />
     <MESSAGE value="feat: implement reliable NVD and CISA KEV ingestion, evidence management, and intelligence APIs" />
     <MESSAGE value="feat: implement multi-source vulnerability normalization engine and backfill APIs" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: implement multi-source vulnerability normalization engine and backfill APIs" />
+    <MESSAGE value="feat: implement normalized intelligence read APIs and fix SSVC normalization" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement normalized intelligence read APIs and fix SSVC normalization" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

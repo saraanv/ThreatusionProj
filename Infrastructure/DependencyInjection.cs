@@ -3,6 +3,7 @@ using ThreatusionProj.Infrastructure.Normalization;
 using ThreatusionProj.Application.Interfaces.Repositories;
 using ThreatusionProj.Application.Interfaces.Services;
 using ThreatusionProj.Infrastructure.ExternalServices.CisaKev;
+using ThreatusionProj.Infrastructure.ExternalServices.Epss;
 using ThreatusionProj.Infrastructure.ExternalServices.Nvd;
 using ThreatusionProj.Infrastructure.Repositories;
 
@@ -22,6 +23,12 @@ public static class DependencyInjection
         services.AddScoped<ICisaKevRepository, CisaKevRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IIngestionRunRepository, IngestionRunRepository>();
+        services.AddScoped<IEpssRepository, EpssRepository>();
+        services.AddHttpClient<IEpssClient, EpssClient>(client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(15);
+            client.MaxResponseContentBufferSize = 65536;
+        });
         services.AddHttpClient<INvdClient, NvdClient>(client =>
         {
             client.BaseAddress = new Uri("https://services.nvd.nist.gov/rest/json/");

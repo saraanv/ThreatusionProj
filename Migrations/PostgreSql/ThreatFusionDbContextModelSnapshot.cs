@@ -733,6 +733,54 @@ namespace ThreatusionProj.Migrations.PostgreSql
                     b.ToTable("VulnerabilityCvssMetrics");
                 });
 
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityEpssScore", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("CveId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<decimal>("EpssScore")
+                        .HasPrecision(12, 10)
+                        .HasColumnType("numeric(12,10)");
+
+                    b.Property<decimal>("Percentile")
+                        .HasPrecision(12, 10)
+                        .HasColumnType("numeric(12,10)");
+
+                    b.Property<DateOnly>("ScoreDate")
+                        .HasColumnType("date");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EpssScore");
+
+                    b.HasIndex("Percentile");
+
+                    b.HasIndex("ScoreDate");
+
+                    b.HasIndex("SourceRecordId")
+                        .IsUnique();
+
+                    b.HasIndex("CveId", "ScoreDate");
+
+                    b.ToTable("VulnerabilityEpssScores", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_VulnerabilityEpssScores_EpssScore", "\"EpssScore\" BETWEEN 0 AND 1");
+
+                            t.HasCheckConstraint("CK_VulnerabilityEpssScores_Percentile", "\"Percentile\" BETWEEN 0 AND 1");
+                        });
+                });
+
             modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityReference", b =>
                 {
                     b.Property<long>("Id")
@@ -1050,6 +1098,17 @@ namespace ThreatusionProj.Migrations.PostgreSql
                     b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
                         .WithMany()
                         .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.VulnerabilityEpssScore", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithOne()
+                        .HasForeignKey("ThreatusionProj.Entities.VulnerabilityEpssScore", "SourceRecordId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
