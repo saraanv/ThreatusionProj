@@ -10,6 +10,7 @@ public static class DependencyInjection
         {
             options.OperationFilter<NormalizationOperationFilter>();
             options.OperationFilter<NormalizedReadOperationFilter>();
+            options.OperationFilter<EpssReadOperationFilter>();
         });
         services.AddExceptionHandler<ApiExceptionHandler>();
         services.AddProblemDetails();

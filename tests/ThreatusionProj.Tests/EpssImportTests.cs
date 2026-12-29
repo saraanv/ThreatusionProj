@@ -100,12 +100,15 @@ public sealed class EpssImportTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task SwaggerIncludesOnlyOneEpssOperation()
+    public async Task SwaggerIncludesEpssImportAndReads()
     {
         var swagger = await _local.GetFromJsonAsync<JsonElement>("/swagger/v1/swagger.json");
         var paths = swagger.GetProperty("paths");
-        Assert.Equal(25, paths.EnumerateObject().Sum(p => p.Value.EnumerateObject().Count()));
+        Assert.Equal(28, paths.EnumerateObject().Sum(p => p.Value.EnumerateObject().Count()));
         Assert.True(paths.GetProperty("/api/epss/import").TryGetProperty("post", out _));
+        foreach (var route in new[] { "/api/vulnerabilities/{cveId}/epss",
+            "/api/vulnerabilities/{cveId}/epss/history", "/api/evidence/{id}/epss" })
+            Assert.True(paths.GetProperty(route).TryGetProperty("get", out _));
     }
 
     [Fact]
