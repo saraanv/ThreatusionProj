@@ -98,6 +98,183 @@ namespace ThreatusionProj.Migrations.PostgreSql
                     b.ToTable("CisaKevEntries");
                 });
 
+            modelBuilder.Entity("ThreatusionProj.Entities.FusionAssessment", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTimeOffset>("AsOfUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CveId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Decision")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("EngineVersion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Fingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("char(64)");
+
+                    b.Property<DateTimeOffset>("GeneratedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<string>("Policy")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("PolicyHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("char(64)");
+
+                    b.Property<string>("PolicyVersion")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Quality")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<string>("ResultHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("char(64)");
+
+                    b.Property<decimal?>("Score")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<string>("Tier")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_FusionAssessments");
+
+                    b.HasIndex("Fingerprint")
+                        .IsUnique()
+                        .HasDatabaseName("IX_FusionAssessments_Fingerprint");
+
+                    b.HasIndex("CveId", "Mode", "PolicyVersion", "AsOfUtc", "GeneratedAtUtc", "Id")
+                        .IsDescending(false, false, false, true, true, true)
+                        .HasDatabaseName("IX_FusionAssessments_History");
+
+                    b.ToTable("FusionAssessments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_FusionAssessments_CveId", "\"CveId\" COLLATE \"C\" ~ '^CVE-[0-9]{4}-[0-9]{4,}$'");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_Decision", "jsonb_typeof(\"Decision\") = 'object'");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_EngineVersion", "\"EngineVersion\" ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_Fingerprint", "\"Fingerprint\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_Mode", "\"Mode\" IN ('observed', 'reconstruction')");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_Policy", "jsonb_typeof(\"Policy\") = 'object'");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_PolicyHash", "\"PolicyHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_PolicyVersion", "\"PolicyVersion\" ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_Quality", "\"Quality\" IN ('supported', 'review', 'insufficient')");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_ResultHash", "\"ResultHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_Score", "\"Score\" IS NULL OR \"Score\" BETWEEN 0 AND 100");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_Tier", "\"Tier\" IN ('urgent', 'standard', 'insufficient')");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_TierScore", "\"Tier\" = 'urgent' OR (\"Tier\" = 'standard' AND \"Score\" IS NOT NULL) OR (\"Tier\" = 'insufficient' AND \"Score\" IS NULL)");
+
+                            t.HasCheckConstraint("CK_FusionAssessments_Time", "\"AsOfUtc\" <= \"GeneratedAtUtc\"");
+                        });
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.FusionAssessmentEvidence", b =>
+                {
+                    b.Property<long>("AssessmentId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("SourceRecordId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Disposition")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<DateTimeOffset?>("EffectiveAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateOnly?>("EffectiveDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("ExternalRecordId")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<string>("Observation")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("PayloadHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("char(64)");
+
+                    b.Property<DateTimeOffset>("RetrievedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("SourceCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("AssessmentId", "SourceRecordId")
+                        .HasName("PK_FusionAssessmentEvidence");
+
+                    b.HasIndex("SourceRecordId", "AssessmentId")
+                        .HasDatabaseName("IX_FusionAssessmentEvidence_SourceRecordId_AssessmentId");
+
+                    b.ToTable("FusionAssessmentEvidence", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_Disposition", "\"Disposition\" IN ('selected', 'alternate', 'excluded', 'disputed')");
+
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_EffectiveTime", "\"EffectiveAtUtc\" IS NULL OR \"EffectiveDate\" IS NULL");
+
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_ExternalRecordId", "\"ExternalRecordId\" ~ '[^[:space:]]'");
+
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_Observation", "jsonb_typeof(\"Observation\") = 'object'");
+
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_PayloadHash", "\"PayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'");
+
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_SourceCode", "\"SourceCode\" ~ '[^[:space:]]'");
+                        });
+                });
+
             modelBuilder.Entity("ThreatusionProj.Entities.IngestionRun", b =>
                 {
                     b.Property<long>("Id")
@@ -979,6 +1156,27 @@ namespace ThreatusionProj.Migrations.PostgreSql
                     b.Navigation("Vulnerability");
                 });
 
+            modelBuilder.Entity("ThreatusionProj.Entities.FusionAssessmentEvidence", b =>
+                {
+                    b.HasOne("ThreatusionProj.Entities.FusionAssessment", "Assessment")
+                        .WithMany("Evidence")
+                        .HasForeignKey("AssessmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("FK_FusionAssessmentEvidence_FusionAssessments_AssessmentId");
+
+                    b.HasOne("ThreatusionProj.Entities.SourceRecord", "SourceRecord")
+                        .WithMany()
+                        .HasForeignKey("SourceRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("FK_FusionAssessmentEvidence_SourceRecords_SourceRecordId");
+
+                    b.Navigation("Assessment");
+
+                    b.Navigation("SourceRecord");
+                });
+
             modelBuilder.Entity("ThreatusionProj.Entities.IngestionRun", b =>
                 {
                     b.HasOne("ThreatusionProj.Entities.ThreatSource", "ThreatSource")
@@ -1168,6 +1366,11 @@ namespace ThreatusionProj.Migrations.PostgreSql
                         .IsRequired();
 
                     b.Navigation("SourceRecord");
+                });
+
+            modelBuilder.Entity("ThreatusionProj.Entities.FusionAssessment", b =>
+                {
+                    b.Navigation("Evidence");
                 });
 #pragma warning restore 612, 618
         }

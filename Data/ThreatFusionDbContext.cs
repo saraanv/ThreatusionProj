@@ -33,6 +33,8 @@ public class ThreatFusionDbContext : DbContext
     public DbSet<VulnerabilityCveTag> VulnerabilityCveTags => Set<VulnerabilityCveTag>();
     public DbSet<VulnerabilitySsvcAssessment> VulnerabilitySsvcAssessments => Set<VulnerabilitySsvcAssessment>();
     public DbSet<VulnerabilityEpssScore> VulnerabilityEpssScores => Set<VulnerabilityEpssScore>();
+    public DbSet<FusionAssessment> FusionAssessments => Set<FusionAssessment>();
+    public DbSet<FusionAssessmentEvidence> FusionAssessmentEvidence => Set<FusionAssessmentEvidence>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

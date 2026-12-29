@@ -15,30 +15,8 @@
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DTOs/Epss/EpssObservation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Epss/EpssObservation.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DTOs/Intelligence/VulnerabilityIntelligenceDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Intelligence/VulnerabilityIntelligenceDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/Intelligence/Queries/GetVulnerabilityIntelligenceQueryHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Intelligence/Queries/GetVulnerabilityIntelligenceQueryHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommand.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQueryHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQueryHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Repositories/IEpssReadRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/IEpssReadRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Services/NvdImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/NvdImportService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Services/NvdSinglePageImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/NvdSinglePageImportService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/IntelligenceController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/IntelligenceController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Controllers/NvdController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/NvdController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/EpssReadRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/EpssReadRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/EpssRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/EpssRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WebApi/EpssReadOperationFilter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WebApi/EpssReadOperationFilter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/EpssImportTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/EpssImportTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/EpssReadTranslationTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/EpssReadTranslationTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/FakeNvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/FakeNvdClient.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/NvdSinglePageImportTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/NvdSinglePageImportTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,7 +27,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="50" />
+    <option name="cachedIndexableFilesCount" value="55" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -267,7 +245,8 @@
     <MESSAGE value="feat: implement normalized intelligence read APIs and fix SSVC normalization" />
     <MESSAGE value="feat: integrate EPSS ingestion with historical scores and evidence preservation" />
     <MESSAGE value="feat: add EPSS intelligence read APIs with historical filtering and evidence provenance" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add EPSS intelligence read APIs with historical filtering and evidence provenance" />
+    <MESSAGE value="feat: integrate EPSS into unified intelligence and support targeted NVD imports with automatic evidence correlation" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: integrate EPSS into unified intelligence and support targeted NVD imports with automatic evidence correlation" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
