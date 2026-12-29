@@ -103,7 +103,8 @@ public class EpssRepository : IEpssRepository
             return existing.Record;
         }
 
-        var vulnerabilityId = await db.Vulnerabilities.Where(v => v.CveId == item.CveId)
+        var vulnerabilityId = await db.Vulnerabilities.Where(v => v.CveId == item.CveId &&
+                !v.IsDeleted && v.DeletedAt == null)
             .Select(v => (int?)v.Id).SingleOrDefaultAsync(token);
         var evidence = new SourceRecord
         {

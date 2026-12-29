@@ -6,6 +6,12 @@ namespace ThreatusionProj.Tests;
 public class FakeNvdClient : INvdClient
 {
     public List<int> RequestedIndexes { get; } = [];
+    public Task<NvdPageDto> GetByCveIdAsync(string cveId, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (Error != null) throw Error;
+        return Task.FromResult(Page);
+    }
     public NvdPageDto Page { get; set; } = new NvdPageDto();
     public Exception? Error { get; set; }
     public Dictionary<int, NvdPageDto>? Pages { get; set; }

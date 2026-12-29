@@ -39,7 +39,7 @@ public class NvdSinglePageImportService
     }
 
     public async Task<NvdImportResultDto> ImportAsync(DateOnly startDate, DateOnly endDate,
-        int resultsPerPage, CancellationToken cancellationToken)
+        int resultsPerPage, CancellationToken cancellationToken, string? targetCveId = null)
     {
         if (startDate > endDate || resultsPerPage < 1 || resultsPerPage > 2000)
             throw new ArgumentOutOfRangeException(nameof(resultsPerPage));
@@ -50,7 +50,12 @@ public class NvdSinglePageImportService
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var page = await _client.GetPageAtIndexAsync(startDate, endDate, resultsPerPage, 0, cancellationToken);
+            var page = targetCveId == null
+                ? await _client.GetPageAtIndexAsync(startDate, endDate, resultsPerPage, 0, cancellationToken)
+                : await _client.GetByCveIdAsync(targetCveId, cancellationToken);
+            if (targetCveId != null && (page.TotalResults != page.Cves.Count || page.Cves.Count > 1 ||
+                page.Cves.Any(cve => !string.Equals(cve.Id, targetCveId, StringComparison.OrdinalIgnoreCase))))
+                throw new HttpRequestException("Unexpected targeted NVD response.");
             if (page.StartIndex != 0 || page.TotalResults < 0 || page.Cves.Count > resultsPerPage ||
                 page.Cves.Count > page.TotalResults || (page.Cves.Count == 0 && page.TotalResults > 0))
                 throw new InvalidOperationException("NVD returned inconsistent pagination metadata.");
@@ -71,9 +76,11 @@ public class NvdSinglePageImportService
                 runId, existing.Count, unmatched.Count, evidence.Count, clock.ElapsedMilliseconds);
 
             var result = new NvdImportResultDto { IngestionRunId = runId,
-                Message = "NVD page imported.", TotalResults = page.TotalResults,
+                Message = targetCveId != null && page.Cves.Count == 0 ? "No matching CVE returned." : "NVD page imported.",
+                TotalResults = page.TotalResults,
                 HasMoreResults = page.Cves.Count < page.TotalResults, Fetched = page.Cves.Count };
 
+            var linkCandidates = new HashSet<string>(StringComparer.Ordinal);
             foreach (var cve in page.Cves)
             {
                 if (string.IsNullOrWhiteSpace(cve.Id) || cve.RawJson.ValueKind != JsonValueKind.Object ||
@@ -84,6 +91,7 @@ public class NvdSinglePageImportService
                     continue;
                 }
                 var cveId = cve.Id.Trim().ToUpperInvariant();
+                linkCandidates.Add(cveId);
                 var raw = cve.RawJson.GetRawText();
                 var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(raw)));
                 if (!keys.Add(cveId + "|" + hash))
@@ -128,6 +136,8 @@ public class NvdSinglePageImportService
                     record.Vulnerability = vulnerability;
             }
 
+            await _records.StageEpssLinksAsync(existing.Where(pair => linkCandidates.Contains(pair.Key))
+                .ToDictionary(pair => pair.Key, pair => pair.Value), cancellationToken);
             run.FetchedCount += result.Fetched;
             run.AddedCount += result.Saved;
             run.UpdatedCount += result.Updated;

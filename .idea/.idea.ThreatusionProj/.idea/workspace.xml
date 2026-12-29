@@ -15,10 +15,30 @@
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/DTOs/Epss/EpssObservation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Epss/EpssObservation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/DTOs/Intelligence/VulnerabilityIntelligenceDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Intelligence/VulnerabilityIntelligenceDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Features/Intelligence/Queries/GetVulnerabilityIntelligenceQueryHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Intelligence/Queries/GetVulnerabilityIntelligenceQueryHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommand.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Commands/ImportNvdCommandHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQuery.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQueryHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Features/Nvd/Queries/GetNvdCvesQueryHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Repositories/IEpssReadRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/IEpssReadRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Repositories/ISourceRecordRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Services/INvdClient.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Services/NvdImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/NvdImportService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Services/NvdSinglePageImportService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/NvdSinglePageImportService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/IntelligenceController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/IntelligenceController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/NvdController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/NvdController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/EpssReadRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/EpssReadRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/EpssRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/EpssRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/SourceRecordRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WebApi/DependencyInjection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WebApi/EpssReadOperationFilter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/WebApi/EpssReadOperationFilter.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/EpssImportTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/EpssImportTests.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/NormalizedReadTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/NormalizedReadTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/EpssReadTranslationTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/EpssReadTranslationTests.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/FakeNvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/FakeNvdClient.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/NvdSinglePageImportTests.cs" beforeDir="false" afterPath="$PROJECT_DIR$/tests/ThreatusionProj.Tests/NvdSinglePageImportTests.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -246,7 +266,8 @@
     <MESSAGE value="feat: implement multi-source vulnerability normalization engine and backfill APIs" />
     <MESSAGE value="feat: implement normalized intelligence read APIs and fix SSVC normalization" />
     <MESSAGE value="feat: integrate EPSS ingestion with historical scores and evidence preservation" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: integrate EPSS ingestion with historical scores and evidence preservation" />
+    <MESSAGE value="feat: add EPSS intelligence read APIs with historical filtering and evidence provenance" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add EPSS intelligence read APIs with historical filtering and evidence provenance" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -264,27 +285,14 @@
           <option name="timeStamp" value="3" />
         </breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Controllers/NvdController.cs</url>
-          <line>53</line>
-          <properties documentPath="D:\ThreatusionProj-master\Controllers\NvdController.cs" containingFunctionPresentation="Method 'Import'">
-            <startOffsets>
-              <option value="1993" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1994" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs</url>
-          <line>217</line>
+          <line>259</line>
           <properties documentPath="D:\ThreatusionProj-master\Infrastructure\ExternalServices\Nvd\NvdClient.cs" containingFunctionPresentation="Method 'GetPageAtIndexAsync'">
             <startOffsets>
-              <option value="6983" />
+              <option value="9295" />
             </startOffsets>
             <endOffsets>
-              <option value="6984" />
+              <option value="9296" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="8" />
@@ -304,29 +312,16 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs</url>
-          <line>77</line>
+          <line>119</line>
           <properties documentPath="D:\ThreatusionProj-master\Infrastructure\ExternalServices\Nvd\NvdClient.cs" containingFunctionPresentation="Method 'GetRecentCvesAsModelAsync'">
             <startOffsets>
-              <option value="2595" />
+              <option value="4907" />
             </startOffsets>
             <endOffsets>
-              <option value="2596" />
+              <option value="4908" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="12" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs</url>
-          <line>33</line>
-          <properties documentPath="D:\ThreatusionProj-master\Infrastructure\ExternalServices\Nvd\NvdClient.cs" containingFunctionPresentation="Method 'GetRecentCvesAsync'">
-            <startOffsets>
-              <option value="1052" />
-            </startOffsets>
-            <endOffsets>
-              <option value="1053" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="14" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Application/Services/NvdImportService.cs</url>

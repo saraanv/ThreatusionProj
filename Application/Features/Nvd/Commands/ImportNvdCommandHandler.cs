@@ -16,6 +16,6 @@ public class ImportNvdCommandHandler : IRequestHandler<ImportNvdCommand, NvdImpo
     public async Task<NvdImportResultDto> Handle(ImportNvdCommand request, CancellationToken cancellationToken)
     {
         return await _service.ImportAsync(request.StartDate, request.EndDate,
-            request.ResultsPerPage, cancellationToken);
+            request.ResultsPerPage, cancellationToken, request.CveId);
     }
 }

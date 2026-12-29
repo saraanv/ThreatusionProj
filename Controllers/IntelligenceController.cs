@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using MediatR;
+using ThreatusionProj.Application.DTOs.Intelligence;
 using Microsoft.AspNetCore.Mvc;
 using ThreatusionProj.Application.Features.Evidence.Queries;
 using ThreatusionProj.Application.Features.Intelligence.Queries;
@@ -18,6 +19,9 @@ public class IntelligenceController : ControllerBase
     }
 
     [HttpGet("intelligence")]
+    [ProducesResponseType(typeof(VulnerabilityIntelligenceDto), 200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(404)]
     public async Task<IActionResult> GetIntelligence(string cveId, CancellationToken cancellationToken)
     {
         var normalized = cveId.Trim().ToUpperInvariant();

@@ -137,6 +137,15 @@ public sealed class EpssImportTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task DeletedNvdRecordDoesNotReceiveNewEvidence()
+    {
+        Db.Add(new Vulnerability { CveId = Cve, IsDeleted = true });
+        await Db.SaveChangesAsync();
+        Assert.Equal(0, (await Import()).MatchedWithNvd);
+        Assert.Null(Db.SourceRecords.Single().VulnerabilityId);
+    }
+
+    [Fact]
     public async Task CorrectionsAndDatesAreSeparateAndLinked()
     {
         var vulnerability = new Vulnerability { CveId = Cve };

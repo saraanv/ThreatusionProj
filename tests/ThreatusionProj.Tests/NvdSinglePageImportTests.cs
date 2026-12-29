@@ -55,11 +55,28 @@ public class NvdSinglePageImportTests
     }
 
     [Fact]
+    public async Task CancellationPreventsEpssStaging()
+    {
+        var fixture = Create();
+        using var provider = fixture.Provider;
+        await using var db = fixture.Db;
+        var repo = new SourceRecordRepository(db);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => repo.StageEpssLinksAsync(
+            new Dictionary<string, Vulnerability>(), new CancellationToken(true)));
+        Assert.Empty(db.ChangeTracker.Entries());
+    }
+
+    [Fact]
     public async Task DatabaseFailureDoesNotCommitBatchCounters()
     {
         var fixture = Create();
         using var provider = fixture.Provider;
         await using var db = fixture.Db;
+        var evidence = new SourceRecord { ExternalRecordId = "CVE-2025-1234",
+            ThreatSource = new ThreatSource { Code = "EPSS" }, PayloadHash = "untouched" };
+        db.Add(new VulnerabilityEpssScore { SourceRecord = evidence, CveId = evidence.ExternalRecordId });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
         fixture.Client.Page = new NvdPageDto { TotalResults = 1, Cves = [Cve("first")] };
         var tracker = new IngestionRunTracker(provider.GetRequiredService<IServiceScopeFactory>());
         var service = new NvdSinglePageImportService(fixture.Client, new VulnerabilityRepository(db),
@@ -73,6 +90,10 @@ public class NvdSinglePageImportTests
         Assert.Equal(IngestionRunStatus.Failed, run.Status);
         Assert.Equal(0, run.FetchedCount);
         Assert.Equal(0, run.EvidenceAddedCount);
+        var staged = db.ChangeTracker.Entries<SourceRecord>().Single(x => x.Entity.Id == evidence.Id);
+        Assert.Equal(new[] { "VulnerabilityId" }, staged.Properties.Where(p => p.IsModified).Select(p => p.Metadata.Name));
+        Assert.Null(db.SourceRecords.AsNoTracking().Single().VulnerabilityId);
+        Assert.Empty(db.Vulnerabilities.AsNoTracking());
     }
 
     [Fact]

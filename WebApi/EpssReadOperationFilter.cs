@@ -1,5 +1,6 @@
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using ThreatusionProj.Application.DTOs.Intelligence;
 using ThreatusionProj.Controllers;
 
 namespace ThreatusionProj.WebApi;
@@ -8,6 +9,20 @@ public sealed class EpssReadOperationFilter : IOperationFilter
 {
     public void Apply(OpenApiOperation operation, OperationFilterContext context)
     {
+        if (context.MethodInfo.DeclaringType == typeof(IntelligenceController) &&
+            context.MethodInfo.Name == nameof(IntelligenceController.GetIntelligence))
+        {
+            // Wrap the reference so nullability applies only to this use of ProvenanceDto.
+            var schema = context.SchemaRepository.Schemas[nameof(VulnerabilityIntelligenceDto)];
+            var evidence = schema.Properties["epssEvidence"];
+            if (evidence.Reference != null)
+                schema.Properties["epssEvidence"] = new OpenApiSchema { Nullable = true, AllOf = [evidence] };
+            operation.Description = "Includes EPSS-only CVEs. epssObservationCount counts all consistent normalized " +
+                "observations, including corrections. Latest uses descending score date, retrieval time and evidence ID. " +
+                "epssEvidence identifies that source record. Without a score, epssAvailable is false, count is zero " +
+                "and score, percentile, date and provenance are null. Raw evidence still contributes to availableSources.";
+            return;
+        }
         if (context.MethodInfo.DeclaringType != typeof(EpssReadController)) return;
         operation.Summary = context.MethodInfo.Name switch
         {

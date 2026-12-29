@@ -20,7 +20,8 @@ public sealed class EpssReadRepository : IEpssReadRepository
     private IQueryable<VulnerabilityEpssScore> Observations()
     {
         return _db.VulnerabilityEpssScores.AsNoTracking()
-            .Where(x => x.SourceRecord.ThreatSource.Code == "EPSS");
+            .Where(x => x.SourceRecord.ThreatSource.Code == "EPSS" &&
+                x.CveId == x.SourceRecord.ExternalRecordId);
     }
 
     private static IOrderedQueryable<VulnerabilityEpssScore> NewestFirst(IQueryable<VulnerabilityEpssScore> rows)
@@ -66,6 +67,19 @@ public sealed class EpssReadRepository : IEpssReadRepository
     public async Task<EpssScoreDto?> GetLatestAsync(string cveId, CancellationToken token)
     {
         return await Latest(cveId).FirstOrDefaultAsync(token);
+    }
+
+    internal IQueryable<Tuple<EpssScoreDto, int>> Summary(string cveId)
+    {
+        var observations = Observations();
+        return Latest(cveId).Select(item => new Tuple<EpssScoreDto, int>(item,
+            observations.Count(x => x.CveId == item.CveId)));
+    }
+
+    public async Task<(EpssScoreDto? Latest, int Count)> GetSummaryAsync(string cveId, CancellationToken token)
+    {
+        var summary = await Summary(cveId).FirstOrDefaultAsync(token);
+        return (summary?.Item1, summary?.Item2 ?? 0);
     }
 
     internal IQueryable<EpssScoreDto> Evidence(long sourceRecordId)

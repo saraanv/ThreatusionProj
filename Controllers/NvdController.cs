@@ -29,16 +29,31 @@ public class NvdController : ControllerBase
         return Ok(result);
     }
 
+    private bool TryParseSelection(string? cveId, string? startDate, string? endDate, int? resultsPerPage,
+        out string? target, out DateOnly start, out DateOnly end, out int count, out string error)
+    {
+        target = cveId?.Trim().ToUpperInvariant();
+        if (!Request.Query.ContainsKey("cveId"))
+            return NvdDateRangeValidator.TryParse(startDate, endDate, resultsPerPage,
+                out start, out end, out count, out error);
+
+        start = end = default;
+        count = 1;
+        error = "Provide one valid cveId without dates, pagination or other filters.";
+        return Request.Query.Count == 1 && Request.Query["cveId"].Count == 1 &&
+            target != null && CveIdValidator.IsValid(target);
+    }
+
     [HttpGet("test")]
     public async Task<IActionResult> Test([FromQuery] string? startDate, [FromQuery] string? endDate,
-        [FromQuery] int? resultsPerPage, CancellationToken cancellationToken)
+        [FromQuery] int? resultsPerPage, [FromQuery] string? cveId, CancellationToken cancellationToken)
     {
-        if (!NvdDateRangeValidator.TryParse(startDate, endDate, resultsPerPage,
-            out var start, out var end, out var count, out var error))
+        if (!TryParseSelection(cveId, startDate, endDate, resultsPerPage,
+            out var target, out var start, out var end, out var count, out var error))
             return BadRequest(new { error });
         try
         {
-            var query = new GetNvdCvesQuery { StartDate = start, EndDate = end, ResultsPerPage = count };
+            var query = new GetNvdCvesQuery { CveId = target, StartDate = start, EndDate = end, ResultsPerPage = count };
             var result = await _sender.Send(query, cancellationToken);
             return Ok(result);
         }
@@ -50,22 +65,18 @@ public class NvdController : ControllerBase
         [FromQuery] string? startDate,
         [FromQuery] string? endDate,
         [FromQuery] int? resultsPerPage,
+        [FromQuery] string? cveId,
         CancellationToken cancellationToken)
     {
-        if (!NvdDateRangeValidator.TryParse(
-                startDate,
-                endDate,
-                resultsPerPage,
-                out var start,
-                out var end,
-                out var count,
-                out var error))
+        if (!TryParseSelection(cveId, startDate, endDate, resultsPerPage,
+            out var target, out var start, out var end, out var count, out var error))
         {
             return BadRequest(new { error });
         }
 
         var command = new ImportNvdCommand
         {
+            CveId = target,
             StartDate = start,
             EndDate = end,
             ResultsPerPage = count

@@ -135,6 +135,7 @@ public class NvdImportService : INvdImportService
         var keys = await _records.GetKeysAsync(sourceId, ids, cancellationToken);
         var result = new NvdImportResultDto { Message = "NVD import completed.", Fetched = cves.Count };
 
+        var linkCandidates = new HashSet<string>(StringComparer.Ordinal);
         foreach (var cve in cves)
         {
             if (string.IsNullOrWhiteSpace(cve.Id) || cve.RawJson.ValueKind != JsonValueKind.Object ||
@@ -147,6 +148,7 @@ public class NvdImportService : INvdImportService
 
             var raw = cve.RawJson.GetRawText();
             var cveId = cve.Id.Trim().ToUpperInvariant();
+            linkCandidates.Add(cveId);
             var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(raw)));
             if (!keys.Add(cveId + "|" + hash))
             {
@@ -195,6 +197,8 @@ public class NvdImportService : INvdImportService
             if (existing.TryGetValue(record.ExternalRecordId, out var vulnerability))
                 record.Vulnerability = vulnerability;
         }
+        await _records.StageEpssLinksAsync(existing.Where(pair => linkCandidates.Contains(pair.Key))
+            .ToDictionary(pair => pair.Key, pair => pair.Value), cancellationToken);
         run.FetchedCount += result.Fetched;
         run.AddedCount += result.Saved;
         run.UpdatedCount += result.Updated;

@@ -7,6 +7,26 @@ namespace ThreatusionProj.Tests;
 
 public sealed class EpssReadTranslationTests
 {
+    [Fact]
+    public void SummaryAndCorrelationTranslateWithoutPayloads()
+    {
+        using var db = new ThreatFusionDbContext(new DbContextOptionsBuilder<ThreatFusionDbContext>()
+            .UseNpgsql("Host=127.0.0.1;Port=1;Database=offline").Options);
+        var summary = new EpssReadRepository(db).Summary("CVE-2025-1234").ToQueryString();
+        var links = new SourceRecordRepository(db).EpssCandidates(["CVE-2025-1234", "CVE-2025-5678"])
+            .ToQueryString();
+        Assert.Contains("count(", summary, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("ORDER BY", summary);
+        Assert.Contains("LIMIT", summary);
+        Assert.Contains("EXISTS", links);
+        foreach (var sql in new[] { summary, links })
+        {
+            Assert.Contains("EPSS", sql);
+            Assert.Contains("ExternalRecordId", sql);
+            Assert.DoesNotContain("PayloadJson", sql);
+        }
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

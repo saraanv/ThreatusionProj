@@ -4,6 +4,7 @@ using ThreatusionProj.Infrastructure.ExternalServices.Nvd.Models;
 using ThreatusionProj.Application.DTOs.Nvd;
 using ThreatusionProj.Application.Interfaces.Services;
 using ThreatusionProj.Application.Common.Exceptions;
+using ThreatusionProj.Application.Common.Validation;
 using ThreatusionProj.Infrastructure.ExternalServices;
 using System.Linq;
 
@@ -32,15 +33,6 @@ public class NvdClient : INvdClient
         int startIndex = 0,
         CancellationToken cancellationToken = default)
     {
-        var apiKey = _configuration["Nvd:ApiKey"];
-        if (string.IsNullOrWhiteSpace(apiKey)) apiKey = _configuration["NVD_API_KEY"];
-
-        if (string.IsNullOrWhiteSpace(apiKey))
-        {
-            throw new NvdConfigurationException(
-                "NVD API Key is not configured.");
-        }
-
         var start = Uri.EscapeDataString(
             startDate.ToString(
                 "yyyy-MM-dd", CultureInfo.InvariantCulture)
@@ -57,6 +49,16 @@ public class NvdClient : INvdClient
             $"&resultsPerPage={resultsPerPage}" +
             $"&startIndex={startIndex}";
 
+        return await SendAsync(endpoint, cancellationToken);
+    }
+
+    private async Task<string> SendAsync(string endpoint, CancellationToken cancellationToken)
+    {
+        var apiKey = _configuration["Nvd:ApiKey"];
+        if (string.IsNullOrWhiteSpace(apiKey)) apiKey = _configuration["NVD_API_KEY"];
+        if (string.IsNullOrWhiteSpace(apiKey))
+            throw new NvdConfigurationException("NVD API Key is not configured.");
+
         using var response = await HttpRetrySender.SendAsync(_httpClient, () =>
         {
             var request = new HttpRequestMessage(HttpMethod.Get, endpoint);
@@ -67,6 +69,46 @@ public class NvdClient : INvdClient
         response.EnsureSuccessStatusCode();
 
         return await response.Content.ReadAsStringAsync(cancellationToken);
+    }
+
+    public async Task<NvdPageDto> GetByCveIdAsync(string cveId, CancellationToken cancellationToken)
+    {
+        var target = cveId.Trim().ToUpperInvariant();
+        if (!CveIdValidator.IsValid(target)) throw new ArgumentException(nameof(cveId));
+        var json = await SendAsync("cves/2.0?cveId=" + Uri.EscapeDataString(target), cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        try
+        {
+            using var document = JsonDocument.Parse(json);
+            var root = document.RootElement;
+            var items = root.GetProperty("vulnerabilities");
+            var count = items.GetArrayLength();
+            if (HasDuplicateFields(root) || count > 1 || root.GetProperty("totalResults").GetInt32() != count ||
+                root.GetProperty("startIndex").GetInt32() != 0 ||
+                (root.TryGetProperty("resultsPerPage", out var size) && size.GetInt32() < count))
+                throw new JsonException();
+            if (count == 0) return new NvdPageDto();
+
+            var cve = items[0].GetProperty("cve");
+            if (HasDuplicateFields(items[0]) || HasDuplicateFields(cve) ||
+                !string.Equals(cve.GetProperty("id").GetString(), target, StringComparison.OrdinalIgnoreCase) ||
+                !DateTime.TryParse(cve.GetProperty("published").GetString(), CultureInfo.InvariantCulture,
+                    DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out _))
+                throw new JsonException();
+
+            var model = root.Deserialize<NvdResponse>() ?? throw new JsonException();
+            return new NvdPageDto { TotalResults = 1, Cves = ParseCveDetails(model) };
+        }
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException or
+            KeyNotFoundException or FormatException or OverflowException)
+        {
+            throw new HttpRequestException("Invalid targeted NVD response.");
+        }
+    }
+
+    private static bool HasDuplicateFields(JsonElement element)
+    {
+        return element.EnumerateObject().GroupBy(p => p.Name).Any(group => group.Count() > 1);
     }
 
     public async Task<NvdResponse> GetRecentCvesAsModelAsync(

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ThreatusionProj.Application.DTOs.Epss;
 using ThreatusionProj.Application.Interfaces.Repositories;
 using ThreatusionProj.Data;
 using ThreatusionProj.Entities;
@@ -8,10 +9,58 @@ namespace ThreatusionProj.Infrastructure.Repositories;
 public class SourceRecordRepository : ISourceRecordRepository
 {
     private readonly ThreatFusionDbContext _context;
+    private readonly ILogger<SourceRecordRepository>? _logger;
 
-    public SourceRecordRepository(ThreatFusionDbContext context)
+    public SourceRecordRepository(ThreatFusionDbContext context, ILogger<SourceRecordRepository>? logger = null)
     {
         _context = context;
+        _logger = logger;
+    }
+
+    internal sealed record EpssCandidate(long Id, string ExternalRecordId, int? VulnerabilityId, bool Mismatch);
+
+    internal IQueryable<EpssCandidate> EpssCandidates(string[] ids)
+    {
+        return _context.SourceRecords.AsNoTracking()
+            .Where(r => r.ThreatSource.Code == "EPSS" && ids.Contains(r.ExternalRecordId))
+            .Select(r => new EpssCandidate(r.Id, r.ExternalRecordId, r.VulnerabilityId,
+                _context.VulnerabilityEpssScores.Any(s =>
+                    s.SourceRecordId == r.Id && s.CveId != r.ExternalRecordId)));
+    }
+
+    public async Task StageEpssLinksAsync(IReadOnlyDictionary<string, Vulnerability> vulnerabilities,
+        CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        var ids = vulnerabilities.Values.Where(v => !v.IsDeleted && v.DeletedAt == null &&
+            EpssObservation.ValidCve(v.CveId)).Select(v => v.CveId).ToArray();
+        if (ids.Length == 0) return;
+
+        var candidates = await EpssCandidates(ids).ToListAsync(token);
+        if (candidates.Count == 0) return;
+        var tracked = _context.SourceRecords.Local.Where(r => r.Id > 0).ToDictionary(r => r.Id);
+        foreach (var candidate in candidates)
+        {
+            token.ThrowIfCancellationRequested();
+            var target = vulnerabilities[candidate.ExternalRecordId];
+            tracked.TryGetValue(candidate.Id, out var record);
+            var linked = candidate.VulnerabilityId ?? record?.VulnerabilityId;
+            if (candidate.Mismatch || (linked.HasValue && linked != target.Id))
+            {
+                _logger?.LogWarning("Preserved conflicting EPSS evidence {SourceRecordId} during NVD import",
+                    candidate.Id);
+                continue;
+            }
+            if (linked.HasValue) continue;
+
+            // Attach only the key. Relationship fixup supplies the generated NVD key at page save.
+            if (record == null)
+            {
+                record = new SourceRecord { Id = candidate.Id };
+                _context.SourceRecords.Attach(record);
+            }
+            record.Vulnerability = target;
+        }
     }
 
     public async Task<HashSet<string>> GetKeysAsync(int sourceId, IReadOnlyCollection<string> cveIds, CancellationToken cancellationToken)

@@ -15,8 +15,9 @@ public class GetNvdCvesQueryHandler : IRequestHandler<GetNvdCvesQuery, IReadOnly
 
     public async Task<IReadOnlyList<CveDto>> Handle(GetNvdCvesQuery request, CancellationToken cancellationToken)
     {
-        var cves = await _client.GetPageAsync(request.StartDate, request.EndDate,
-            request.ResultsPerPage, cancellationToken);
+        var cves = request.CveId == null
+            ? await _client.GetPageAsync(request.StartDate, request.EndDate, request.ResultsPerPage, cancellationToken)
+            : (await _client.GetByCveIdAsync(request.CveId, cancellationToken)).Cves;
         return cves.Select(x => new CveDto { Id = x.Id, Published = x.Published, Status = x.Status,
             Description = x.Description, References = x.References, ReferenceCount = x.ReferenceCount,
             CvssScore = x.CvssScore, CvssSeverity = x.CvssSeverity }).ToList();

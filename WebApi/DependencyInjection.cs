@@ -11,6 +11,7 @@ public static class DependencyInjection
             options.OperationFilter<NormalizationOperationFilter>();
             options.OperationFilter<NormalizedReadOperationFilter>();
             options.OperationFilter<EpssReadOperationFilter>();
+            options.OperationFilter<NvdSelectionOperationFilter>();
         });
         services.AddExceptionHandler<ApiExceptionHandler>();
         services.AddProblemDetails();

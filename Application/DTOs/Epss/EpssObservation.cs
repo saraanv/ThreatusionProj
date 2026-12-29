@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using ThreatusionProj.Application.Common.Validation;
 
 namespace ThreatusionProj.Application.DTOs.Epss;
 
@@ -32,7 +33,7 @@ public sealed class EpssObservation
 
     public static bool ValidCve(string id)
     {
-        return id.Length <= 50 && Regex.IsMatch(id, @"\ACVE-[0-9]{4}-[0-9]{4,}\z");
+        return CveIdValidator.IsValid(id);
     }
 
     public static bool TryDate(string? value, out DateOnly date)
