@@ -25,6 +25,7 @@ public static class DependencyInjection
         services.AddScoped<IIngestionRunRepository, IngestionRunRepository>();
         services.AddScoped<IEpssRepository, EpssRepository>();
         services.AddScoped<IEpssReadRepository, EpssReadRepository>();
+        services.AddScoped<IFusionEvidenceReader, FusionEvidenceReader>();
         services.AddHttpClient<IEpssClient, EpssClient>(client =>
         {
             client.Timeout = TimeSpan.FromSeconds(15);

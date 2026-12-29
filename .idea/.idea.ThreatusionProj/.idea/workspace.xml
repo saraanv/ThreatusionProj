@@ -15,8 +15,7 @@
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Data/ThreatFusionDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Migrations/PostgreSql/ThreatFusionDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -246,7 +245,8 @@
     <MESSAGE value="feat: integrate EPSS ingestion with historical scores and evidence preservation" />
     <MESSAGE value="feat: add EPSS intelligence read APIs with historical filtering and evidence provenance" />
     <MESSAGE value="feat: integrate EPSS into unified intelligence and support targeted NVD imports with automatic evidence correlation" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: integrate EPSS into unified intelligence and support targeted NVD imports with automatic evidence correlation" />
+    <MESSAGE value="feat: add versioned fusion assessment persistence with evidence provenance and PostgreSQL migration" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add versioned fusion assessment persistence with evidence provenance and PostgreSQL migration" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
