@@ -347,3 +347,13 @@ All paths below are anticipated changes after approval. Test paths are relative 
 ## 17. Scope compliance
 
 Phase 5A is a local, read-only architecture review with this Markdown file as its sole deliverable. No application, entity, DTO, test, dependency, migration, schema, Swagger, ingestion or normalization changes. No Supabase connection, live provider requests, secret inspection, application shutdown, build, test execution, commit or push. No Phase 5B work has begun.
+
+## Phase 5D original amendment (quality rule superseded below)
+
+Approved Phase 5D amendment (2026-12-30). Round final scores to two decimals using MidpointRounding.ToEven, retaining section 5 and superseding the AwayFromZero suggestion. Section 7's blanket insufficient label for numerical abstention is superseded. With incomplete coverage, a verified positive and enabled KEV override supply an actionable basis for urgent, null score and review. Otherwise incomplete coverage means insufficient tier and quality. This supersedes the earlier suggestion to grant review on a disabled override. Retain the listing regardless. Complete continuous evidence without material limitations is supported irrespective of tier. KEV never changes numerical points.
+
+## Phase 5D final correction — governing rules
+
+Final Phase 5D review correction. This supersedes the earlier amendment tying quality to an enabled override. With fewer than two eligible continuous inputs, a verified historical KEV positive always gives review quality. Without that positive, quality is insufficient. Complete coverage gives supported unless material limitations require review. Preserve flags in every case. The switch changes priority only. A disabled override with incomplete coverage and a verified listing therefore yields insufficient tier, null score and review quality. Midpoint-to-even remains binding.
+
+KEV changes no operational points. Section 5B's separate experimental comparison uses weights 0.35, 0.40 and 0.25, requires eligible C and E and includes K only for verified positives. Unknown status omits K from both sums. Negative membership remains unsupported. Operational ranking uses descending exact ratios within tiers and ordinal CVE ties.

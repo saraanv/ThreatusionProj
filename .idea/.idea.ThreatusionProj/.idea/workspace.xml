@@ -15,7 +15,7 @@
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/DependencyInjection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Phase5A-DataFusionArchitecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/Phase5A-DataFusionArchitecture.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,7 +26,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="55" />
+    <option name="cachedIndexableFilesCount" value="58" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -64,23 +64,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.8636419647217846" />
-      <entry key="MS500" value="4.018801278329721" />
-      <entry key="S2" value="7.251853788854096" />
-      <entry key="S5" value="10.611335176962877" />
-      <entry key="S10" value="12.794093055024574" />
-      <entry key="S30" value="14.788869471763881" />
-      <entry key="S60" value="15.374437718080735" />
-      <entry key="M2" value="15.682038716984891" />
-      <entry key="M5" value="15.87154832393907" />
-      <entry key="M10" value="15.935586302551165" />
-      <entry key="M15" value="15.959374630278878" />
-      <entry key="M30" value="16.202106631117296" />
-      <entry key="H1" value="18.156328739097997" />
-      <entry key="H2" value="22.76507836906766" />
-      <entry key="H4" value="30.977072251568504" />
-      <entry key="D1" value="210.44553389381045" />
-      <entry key="W1" value="387.678023183261" />
+      <entry key="MS100" value="1.5728578120801293" />
+      <entry key="MS500" value="3.7919395372272606" />
+      <entry key="S2" value="9.600958777038578" />
+      <entry key="S5" value="14.746641196161823" />
+      <entry key="S10" value="18.04038643024406" />
+      <entry key="S30" value="21.105559249024246" />
+      <entry key="S60" value="22.018183456070734" />
+      <entry key="M2" value="22.50006669769351" />
+      <entry key="M5" value="22.797810551000477" />
+      <entry key="M10" value="22.898556969766357" />
+      <entry key="M15" value="22.934649503512993" />
+      <entry key="M30" value="23.189580815690725" />
+      <entry key="H1" value="25.149423050353025" />
+      <entry key="H2" value="29.76086838806561" />
+      <entry key="H4" value="37.97429284759577" />
+      <entry key="D1" value="217.442614375517" />
+      <entry key="W1" value="394.67725958094985" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -102,23 +102,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.7809568814128265" />
-      <entry key="MS500" value="3.971353693843783" />
-      <entry key="S2" value="7.228847730274311" />
-      <entry key="S5" value="10.597511596820915" />
-      <entry key="S10" value="12.785643643654645" />
-      <entry key="S30" value="14.785578560617372" />
-      <entry key="S60" value="15.372722170980685" />
-      <entry key="M2" value="15.681162496344216" />
-      <entry key="M5" value="15.871193284705212" />
-      <entry key="M10" value="15.935408013119394" />
-      <entry key="M15" value="15.959255550606" />
-      <entry key="M30" value="16.20204473176365" />
-      <entry key="H1" value="18.156287776567815" />
-      <entry key="H2" value="22.76504606305774" />
-      <entry key="H4" value="30.977047056122515" />
-      <entry key="D1" value="210.44550773111305" />
-      <entry key="W1" value="387.67801650882194" />
+      <entry key="MS100" value="1.4585512312612998" />
+      <entry key="MS500" value="3.686001254338199" />
+      <entry key="S2" value="9.50422045316717" />
+      <entry key="S5" value="14.69136636743726" />
+      <entry key="S10" value="18.008497341425567" />
+      <entry key="S30" value="21.093734860182508" />
+      <entry key="S60" value="22.012101432922904" />
+      <entry key="M2" value="22.49698145749758" />
+      <entry key="M5" value="22.796565602130798" />
+      <entry key="M10" value="22.897932665441314" />
+      <entry key="M15" value="22.934232844335128" />
+      <entry key="M30" value="23.189370009724385" />
+      <entry key="H1" value="25.1493076078017" />
+      <entry key="H2" value="29.760798835662463" />
+      <entry key="H4" value="37.97424902712885" />
+      <entry key="D1" value="217.44258510849025" />
+      <entry key="W1" value="394.67725246299284" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -221,7 +221,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="first commit" />
     <MESSAGE value="get test data -5 items- as test" />
     <MESSAGE value="check having c# json output format" />
     <MESSAGE value="add srartdate and enddate and resultperpage as filters." />
@@ -246,7 +245,8 @@
     <MESSAGE value="feat: add EPSS intelligence read APIs with historical filtering and evidence provenance" />
     <MESSAGE value="feat: integrate EPSS into unified intelligence and support targeted NVD imports with automatic evidence correlation" />
     <MESSAGE value="feat: add versioned fusion assessment persistence with evidence provenance and PostgreSQL migration" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add versioned fusion assessment persistence with evidence provenance and PostgreSQL migration" />
+    <MESSAGE value="feat: implement deterministic fusion evidence selection and provenance-aware feature extraction" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement deterministic fusion evidence selection and provenance-aware feature extraction" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
