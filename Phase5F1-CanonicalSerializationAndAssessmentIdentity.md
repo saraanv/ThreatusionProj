@@ -2,7 +2,11 @@
 
 ## Deployment and structural verification
 
-**Phase 5F.1A and Phase 5F.1B are completed and approved. Phase 5F.1C remains pending.** Canonical serialization has not begun.
+**Phase 5F.1A and Phase 5F.1B are completed and approved. Phase 5F.1C has been independently reviewed and approved for continued development.** Phase 5F.2 has not begun and requires separate explicit instruction.
+
+The [independent review record](Phase5F1C-CanonicalSerializationAndHashing.md#independent-review-and-approval-record) covers all 18 synthetic fixtures inspected outside the C# implementation. Python verification passed 18/18 comparisons each for PolicyHash, Fingerprint and ResultHash, totaling 54/54 SHA-256 comparisons. All 54 canonical documents matched independent compact, sorted JSON serialization. Evidence ownership and candidate correspondence passed for all 18 fixtures. Frozen result references matched the parent fingerprint and policy hash. Fixtures 01 and 12 retained a score of 74 while a one-microsecond cutoff change produced different fingerprints.
+
+The previously reported C# Release run recorded 309 tests, 307 passed, zero failed and two skipped, including 42 new passes. Both builds succeeded with zero warnings and errors. Swagger remained at 28 operations with zero pending relational model changes. The independent review did not rerun the full C# suite or live PostgreSQL integration tests. Live JSONB round trips, transaction recovery, concurrent persistence, append-only enforcement and maximum-size performance remain unverified.
 
 The user successfully applied `20261230164052_AmendFusionEvidenceIntegrity` to Supabase and manually verified the following post-deployment state.
 
@@ -23,7 +27,7 @@ The initial `information_schema` query returned 44 entries because it included N
 
 This verification covers the deployed structure and row counts only. Live constraint rejection, rollback, concurrent locking and transactional failure scenarios remain untested. The historical reports below describe the earlier offline work and approval stages. Their deployment status is superseded by this update.
 
-The deployed Option B amendment resolves the original evidence hash schema blocker. The remaining Phase 5F.1 work awaits Phase 5F.1C.
+The deployed Option B amendment resolves the original evidence hash schema blocker. Phase 5F.1C preserves both hash values and the recorded integrity classification. Its Release run passed 307 of 309 tests with two live tests skipped. Independent Python verification covered 54 digest comparisons across 18 synthetic fixtures. The earlier review and proposals below are preserved as history.
 
 ---
 

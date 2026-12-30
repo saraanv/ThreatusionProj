@@ -14,8 +14,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Phase5A-DataFusionArchitecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/Phase5A-DataFusionArchitecture.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Phase5F1-CanonicalSerializationAndAssessmentIdentity.md" beforeDir="false" afterPath="$PROJECT_DIR$/Phase5F1-CanonicalSerializationAndAssessmentIdentity.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,7 +25,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="58" />
+    <option name="cachedIndexableFilesCount" value="61" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -56,6 +55,8 @@
     <setting file="file://$PROJECT_DIR$/Entities/ThreatSource.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Entities/Vulnerability.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Program.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/tests/ThreatusionProj.Tests/Phase5F1C/synthetic-01.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/tests/ThreatusionProj.Tests/Phase5F1C/synthetic-18.json" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -64,23 +65,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.5728578120801293" />
-      <entry key="MS500" value="3.7919395372272606" />
-      <entry key="S2" value="9.600958777038578" />
-      <entry key="S5" value="14.746641196161823" />
-      <entry key="S10" value="18.04038643024406" />
-      <entry key="S30" value="21.105559249024246" />
-      <entry key="S60" value="22.018183456070734" />
-      <entry key="M2" value="22.50006669769351" />
-      <entry key="M5" value="22.797810551000477" />
-      <entry key="M10" value="22.898556969766357" />
-      <entry key="M15" value="22.934649503512993" />
-      <entry key="M30" value="23.189580815690725" />
-      <entry key="H1" value="25.149423050353025" />
-      <entry key="H2" value="29.76086838806561" />
-      <entry key="H4" value="37.97429284759577" />
-      <entry key="D1" value="217.442614375517" />
-      <entry key="W1" value="394.67725958094985" />
+      <entry key="MS100" value="1.6717142220622005" />
+      <entry key="MS500" value="3.8543804404376485" />
+      <entry key="S2" value="6.387230958597421" />
+      <entry key="S5" value="7.283922739032071" />
+      <entry key="S10" value="7.6287966052514316" />
+      <entry key="S30" value="7.873203199483483" />
+      <entry key="S60" value="7.93620990549571" />
+      <entry key="M2" value="7.968006347914191" />
+      <entry key="M5" value="7.987255128233011" />
+      <entry key="M10" value="8.035488255594109" />
+      <entry key="M15" value="8.338845020729684" />
+      <entry key="M30" value="10.834285942857976" />
+      <entry key="H1" value="16.79456600172857" />
+      <entry key="H2" value="25.599567826807498" />
+      <entry key="H4" value="37.20253271564754" />
+      <entry key="D1" value="216.12952907799416" />
+      <entry key="W1" value="400.21686038147783" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -102,23 +103,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4585512312612998" />
-      <entry key="MS500" value="3.686001254338199" />
-      <entry key="S2" value="9.50422045316717" />
-      <entry key="S5" value="14.69136636743726" />
-      <entry key="S10" value="18.008497341425567" />
-      <entry key="S30" value="21.093734860182508" />
-      <entry key="S60" value="22.012101432922904" />
-      <entry key="M2" value="22.49698145749758" />
-      <entry key="M5" value="22.796565602130798" />
-      <entry key="M10" value="22.897932665441314" />
-      <entry key="M15" value="22.934232844335128" />
-      <entry key="M30" value="23.189370009724385" />
-      <entry key="H1" value="25.1493076078017" />
-      <entry key="H2" value="29.760798835662463" />
-      <entry key="H4" value="37.97424902712885" />
-      <entry key="D1" value="217.44258510849025" />
-      <entry key="W1" value="394.67725246299284" />
+      <entry key="MS100" value="1.5811059505217953" />
+      <entry key="MS500" value="3.8108051677886947" />
+      <entry key="S2" value="6.367810293900111" />
+      <entry key="S5" value="7.274860226738028" />
+      <entry key="S10" value="7.624011932181156" />
+      <entry key="S30" value="7.8715479825925465" />
+      <entry key="S60" value="7.935374491361071" />
+      <entry key="M2" value="7.967586668993087" />
+      <entry key="M5" value="7.987086776611535" />
+      <entry key="M10" value="8.035402859897673" />
+      <entry key="M15" value="8.338782600614671" />
+      <entry key="M30" value="10.834232056088673" />
+      <entry key="H1" value="16.794511574147048" />
+      <entry key="H2" value="25.5995196674373" />
+      <entry key="H4" value="37.202495503319206" />
+      <entry key="D1" value="216.12950047882936" />
+      <entry key="W1" value="400.21685322423014" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -221,9 +222,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="get test data -5 items- as test" />
-    <MESSAGE value="check having c# json output format" />
-    <MESSAGE value="add srartdate and enddate and resultperpage as filters." />
     <MESSAGE value="tranfer response into c# elementjson" />
     <MESSAGE value="get details of cve by a specific method" />
     <MESSAGE value="get datails as properties" />
@@ -246,7 +244,10 @@
     <MESSAGE value="feat: integrate EPSS into unified intelligence and support targeted NVD imports with automatic evidence correlation" />
     <MESSAGE value="feat: add versioned fusion assessment persistence with evidence provenance and PostgreSQL migration" />
     <MESSAGE value="feat: implement deterministic fusion evidence selection and provenance-aware feature extraction" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: implement deterministic fusion evidence selection and provenance-aware feature extraction" />
+    <MESSAGE value="feat: implement deterministic fusion scoring, evidence quality and experimental ranking models" />
+    <MESSAGE value="feat: implement deterministic fusion conflict analysis and evidence explainability" />
+    <MESSAGE value="feat: preserve original and computed evidence hashes with explicit integrity status" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: preserve original and computed evidence hashes with explicit integrity status" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
