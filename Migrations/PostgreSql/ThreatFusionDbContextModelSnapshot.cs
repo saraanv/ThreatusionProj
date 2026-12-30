@@ -220,6 +220,9 @@ namespace ThreatusionProj.Migrations.PostgreSql
                     b.Property<long>("SourceRecordId")
                         .HasColumnType("bigint");
 
+                    b.Property<string>("ComputedPayloadHash")
+                        .HasColumnType("text");
+
                     b.Property<string>("Disposition")
                         .IsRequired()
                         .HasMaxLength(16)
@@ -236,14 +239,17 @@ namespace ThreatusionProj.Migrations.PostgreSql
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
 
+                    b.Property<string>("IntegrityStatus")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
                     b.Property<string>("Observation")
                         .IsRequired()
                         .HasColumnType("jsonb");
 
-                    b.Property<string>("PayloadHash")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("char(64)");
+                    b.Property<string>("OriginalPayloadHash")
+                        .HasColumnType("text");
 
                     b.Property<DateTimeOffset>("RetrievedAtUtc")
                         .HasColumnType("timestamp with time zone");
@@ -261,15 +267,19 @@ namespace ThreatusionProj.Migrations.PostgreSql
 
                     b.ToTable("FusionAssessmentEvidence", null, t =>
                         {
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_ComputedPayloadHash", "\"ComputedPayloadHash\" IS NULL OR \"ComputedPayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'");
+
                             t.HasCheckConstraint("CK_FusionAssessmentEvidence_Disposition", "\"Disposition\" IN ('selected', 'alternate', 'excluded', 'disputed')");
 
                             t.HasCheckConstraint("CK_FusionAssessmentEvidence_EffectiveTime", "\"EffectiveAtUtc\" IS NULL OR \"EffectiveDate\" IS NULL");
 
                             t.HasCheckConstraint("CK_FusionAssessmentEvidence_ExternalRecordId", "\"ExternalRecordId\" ~ '[^[:space:]]'");
 
-                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_Observation", "jsonb_typeof(\"Observation\") = 'object'");
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_IntegrityConsistency", "CASE \"IntegrityStatus\" COLLATE \"C\"\n    WHEN 'missing' THEN \"OriginalPayloadHash\" IS NULL OR \"OriginalPayloadHash\" COLLATE \"C\" = ''\n    WHEN 'malformed' THEN \"OriginalPayloadHash\" IS NOT NULL AND \"OriginalPayloadHash\" COLLATE \"C\" <> '' AND \"OriginalPayloadHash\" COLLATE \"C\" !~ '^[0-9A-F]{64}$'\n    WHEN 'valid' THEN \"OriginalPayloadHash\" IS NOT NULL AND \"ComputedPayloadHash\" IS NOT NULL AND \"OriginalPayloadHash\" COLLATE \"C\" = \"ComputedPayloadHash\"\n    WHEN 'mismatch' THEN \"OriginalPayloadHash\" IS NOT NULL AND \"OriginalPayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$' AND \"ComputedPayloadHash\" IS NOT NULL AND \"OriginalPayloadHash\" COLLATE \"C\" <> \"ComputedPayloadHash\"\n    ELSE FALSE\nEND");
 
-                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_PayloadHash", "\"PayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'");
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_IntegrityStatus", "\"IntegrityStatus\" COLLATE \"C\" IN ('valid', 'missing', 'malformed', 'mismatch')");
+
+                            t.HasCheckConstraint("CK_FusionAssessmentEvidence_Observation", "jsonb_typeof(\"Observation\") = 'object'");
 
                             t.HasCheckConstraint("CK_FusionAssessmentEvidence_SourceCode", "\"SourceCode\" ~ '[^[:space:]]'");
                         });

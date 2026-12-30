@@ -10,7 +10,11 @@ public class FusionAssessmentEvidence
 
     public string ExternalRecordId { get; init; } = string.Empty;
 
-    public string PayloadHash { get; init; } = string.Empty;
+    public string? OriginalPayloadHash { get; init; }
+
+    public string? ComputedPayloadHash { get; init; }
+
+    public string IntegrityStatus { get; init; } = string.Empty;
 
     public DateTimeOffset RetrievedAtUtc { get; init; }
 

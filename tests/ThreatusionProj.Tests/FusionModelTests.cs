@@ -83,9 +83,10 @@ public class FusionModelTests
             ["AssessmentId"] = "bigint", ["SourceRecordId"] = "bigint",
             ["SourceCode"] = "character varying(30)", ["ExternalRecordId"] = "character varying(150)",
             ["RetrievedAtUtc"] = "timestamp with time zone", ["EffectiveAtUtc"] = "timestamp with time zone",
-            ["EffectiveDate"] = "date", ["PayloadHash"] = "char(64)",
+            ["EffectiveDate"] = "date", ["OriginalPayloadHash"] = "text",
+            ["ComputedPayloadHash"] = "text", ["IntegrityStatus"] = "character varying(16)",
             ["Disposition"] = "character varying(16)", ["Observation"] = "jsonb"
-        }, "EffectiveAtUtc", "EffectiveDate");
+        }, "EffectiveAtUtc", "EffectiveDate", "OriginalPayloadHash", "ComputedPayloadHash");
         var keys = entity.GetForeignKeys().ToDictionary(x => Assert.Single(x.Properties).Name);
         Assert.Equal(2, keys.Count);
         Assert.Equal(typeof(FusionAssessment), keys["AssessmentId"].PrincipalEntityType.ClrType);
@@ -155,7 +156,9 @@ public class FusionModelTests
             ["ExternalRecordId"] = "\"ExternalRecordId\" ~ '[^[:space:]]'",
             ["Disposition"] = "\"Disposition\" IN ('selected', 'alternate', 'excluded', 'disputed')",
             ["EffectiveTime"] = "\"EffectiveAtUtc\" IS NULL OR \"EffectiveDate\" IS NULL",
-            ["PayloadHash"] = "\"PayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'",
+            ["ComputedPayloadHash"] = "\"ComputedPayloadHash\" IS NULL OR \"ComputedPayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'",
+            ["IntegrityStatus"] = "\"IntegrityStatus\" COLLATE \"C\" IN ('valid', 'missing', 'malformed', 'mismatch')",
+            ["IntegrityConsistency"] = "CASE \"IntegrityStatus\" COLLATE \"C\"\n    WHEN 'missing' THEN \"OriginalPayloadHash\" IS NULL OR \"OriginalPayloadHash\" COLLATE \"C\" = ''\n    WHEN 'malformed' THEN \"OriginalPayloadHash\" IS NOT NULL AND \"OriginalPayloadHash\" COLLATE \"C\" <> '' AND \"OriginalPayloadHash\" COLLATE \"C\" !~ '^[0-9A-F]{64}$'\n    WHEN 'valid' THEN \"OriginalPayloadHash\" IS NOT NULL AND \"ComputedPayloadHash\" IS NOT NULL AND \"OriginalPayloadHash\" COLLATE \"C\" = \"ComputedPayloadHash\"\n    WHEN 'mismatch' THEN \"OriginalPayloadHash\" IS NOT NULL AND \"OriginalPayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$' AND \"ComputedPayloadHash\" IS NOT NULL AND \"OriginalPayloadHash\" COLLATE \"C\" <> \"ComputedPayloadHash\"\n    ELSE FALSE\nEND",
             ["Observation"] = "jsonb_typeof(\"Observation\") = 'object'"
         });
     }

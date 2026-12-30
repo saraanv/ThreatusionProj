@@ -18,8 +18,20 @@ public class FusionAssessmentEvidenceConfiguration : IEntityTypeConfiguration<Fu
                 "\"Disposition\" IN ('selected', 'alternate', 'excluded', 'disputed')");
             table.HasCheckConstraint("CK_FusionAssessmentEvidence_EffectiveTime",
                 "\"EffectiveAtUtc\" IS NULL OR \"EffectiveDate\" IS NULL");
-            table.HasCheckConstraint("CK_FusionAssessmentEvidence_PayloadHash",
-                "\"PayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'");
+            table.HasCheckConstraint("CK_FusionAssessmentEvidence_ComputedPayloadHash",
+                "\"ComputedPayloadHash\" IS NULL OR \"ComputedPayloadHash\" COLLATE \"C\" ~ '^[0-9A-F]{64}$'");
+            table.HasCheckConstraint("CK_FusionAssessmentEvidence_IntegrityStatus",
+                "\"IntegrityStatus\" COLLATE \"C\" IN ('valid', 'missing', 'malformed', 'mismatch')");
+            table.HasCheckConstraint("CK_FusionAssessmentEvidence_IntegrityConsistency",
+                """
+                CASE "IntegrityStatus" COLLATE "C"
+                    WHEN 'missing' THEN "OriginalPayloadHash" IS NULL OR "OriginalPayloadHash" COLLATE "C" = ''
+                    WHEN 'malformed' THEN "OriginalPayloadHash" IS NOT NULL AND "OriginalPayloadHash" COLLATE "C" <> '' AND "OriginalPayloadHash" COLLATE "C" !~ '^[0-9A-F]{64}$'
+                    WHEN 'valid' THEN "OriginalPayloadHash" IS NOT NULL AND "ComputedPayloadHash" IS NOT NULL AND "OriginalPayloadHash" COLLATE "C" = "ComputedPayloadHash"
+                    WHEN 'mismatch' THEN "OriginalPayloadHash" IS NOT NULL AND "OriginalPayloadHash" COLLATE "C" ~ '^[0-9A-F]{64}$' AND "ComputedPayloadHash" IS NOT NULL AND "OriginalPayloadHash" COLLATE "C" <> "ComputedPayloadHash"
+                    ELSE FALSE
+                END
+                """.ReplaceLineEndings("\n"));
             table.HasCheckConstraint("CK_FusionAssessmentEvidence_Observation",
                 "jsonb_typeof(\"Observation\") = 'object'");
         });
@@ -30,7 +42,9 @@ public class FusionAssessmentEvidenceConfiguration : IEntityTypeConfiguration<Fu
         builder.Property(x => x.SourceRecordId).HasColumnType("bigint").ValueGeneratedNever().IsRequired();
         builder.Property(x => x.SourceCode).HasMaxLength(30).IsRequired();
         builder.Property(x => x.ExternalRecordId).HasMaxLength(150).IsRequired();
-        builder.Property(x => x.PayloadHash).HasMaxLength(64).HasColumnType("char(64)").IsRequired();
+        builder.Property(x => x.OriginalPayloadHash).HasColumnType("text").IsRequired(false);
+        builder.Property(x => x.ComputedPayloadHash).HasColumnType("text").IsRequired(false);
+        builder.Property(x => x.IntegrityStatus).HasMaxLength(16).IsRequired();
         builder.Property(x => x.RetrievedAtUtc).HasColumnType("timestamp with time zone").IsRequired();
         builder.Property(x => x.EffectiveAtUtc).HasColumnType("timestamp with time zone").IsRequired(false);
         builder.Property(x => x.EffectiveDate).HasColumnType("date").IsRequired(false);
