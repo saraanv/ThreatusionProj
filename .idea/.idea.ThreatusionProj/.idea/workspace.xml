@@ -14,7 +14,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02f4a8e0-2749-42e9-b6b2-a11b421de111" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Phase5F1-CanonicalSerializationAndAssessmentIdentity.md" beforeDir="false" afterPath="$PROJECT_DIR$/Phase5F1-CanonicalSerializationAndAssessmentIdentity.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ThreatusionProj/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/CisaKevController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/CisaKevController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/NvdController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/NvdController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -65,23 +68,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6717142220622005" />
-      <entry key="MS500" value="3.8543804404376485" />
-      <entry key="S2" value="6.387230958597421" />
-      <entry key="S5" value="7.283922739032071" />
-      <entry key="S10" value="7.6287966052514316" />
-      <entry key="S30" value="7.873203199483483" />
-      <entry key="S60" value="7.93620990549571" />
-      <entry key="M2" value="7.968006347914191" />
-      <entry key="M5" value="7.987255128233011" />
-      <entry key="M10" value="8.035488255594109" />
-      <entry key="M15" value="8.338845020729684" />
-      <entry key="M30" value="10.834285942857976" />
-      <entry key="H1" value="16.79456600172857" />
-      <entry key="H2" value="25.599567826807498" />
-      <entry key="H4" value="37.20253271564754" />
-      <entry key="D1" value="216.12952907799416" />
-      <entry key="W1" value="400.21686038147783" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0000000000000004" />
+      <entry key="M30" value="1.0000000784272935" />
+      <entry key="H1" value="1.0014289013707471" />
+      <entry key="H2" value="1.2361290214176819" />
+      <entry key="H4" value="4.572982376846349" />
+      <entry key="D1" value="147.25941599976014" />
+      <entry key="W1" value="379.5020176941209" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -103,23 +106,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.5811059505217953" />
-      <entry key="MS500" value="3.8108051677886947" />
-      <entry key="S2" value="6.367810293900111" />
-      <entry key="S5" value="7.274860226738028" />
-      <entry key="S10" value="7.624011932181156" />
-      <entry key="S30" value="7.8715479825925465" />
-      <entry key="S60" value="7.935374491361071" />
-      <entry key="M2" value="7.967586668993087" />
-      <entry key="M5" value="7.987086776611535" />
-      <entry key="M10" value="8.035402859897673" />
-      <entry key="M15" value="8.338782600614671" />
-      <entry key="M30" value="10.834232056088673" />
-      <entry key="H1" value="16.794511574147048" />
-      <entry key="H2" value="25.5995196674373" />
-      <entry key="H4" value="37.202495503319206" />
-      <entry key="D1" value="216.12950047882936" />
-      <entry key="W1" value="400.21685322423014" />
+      <entry key="MS100" value="0.00891221653022206" />
+      <entry key="MS500" value="0.3890425882777093" />
+      <entry key="S2" value="0.7897675518511905" />
+      <entry key="S5" value="0.9099126746560906" />
+      <entry key="S10" value="0.9538934294018858" />
+      <entry key="S30" value="0.9843886986277207" />
+      <entry key="S60" value="0.9921636450846809" />
+      <entry key="M2" value="0.9960741162607735" />
+      <entry key="M5" value="0.9984277931143157" />
+      <entry key="M10" value="0.9992135873347179" />
+      <entry key="M15" value="0.9994756561496861" />
+      <entry key="M30" value="0.9997378721256741" />
+      <entry key="H1" value="1.001297784994225" />
+      <entry key="H2" value="1.2360630191764632" />
+      <entry key="H4" value="4.572946023375036" />
+      <entry key="D1" value="147.25939118276878" />
+      <entry key="W1" value="379.502010144731" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -222,7 +225,6 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="tranfer response into c# elementjson" />
     <MESSAGE value="get details of cve by a specific method" />
     <MESSAGE value="get datails as properties" />
     <MESSAGE value="handle multiple cves by foreach" />
@@ -247,7 +249,8 @@
     <MESSAGE value="feat: implement deterministic fusion scoring, evidence quality and experimental ranking models" />
     <MESSAGE value="feat: implement deterministic fusion conflict analysis and evidence explainability" />
     <MESSAGE value="feat: preserve original and computed evidence hashes with explicit integrity status" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: preserve original and computed evidence hashes with explicit integrity status" />
+    <MESSAGE value="feat: implement canonical fusion assessment identity, hashing and immutable historical reconstruction" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: implement canonical fusion assessment identity, hashing and immutable historical reconstruction" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -264,45 +267,6 @@
           <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
           <option name="timeStamp" value="3" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs</url>
-          <line>259</line>
-          <properties documentPath="D:\ThreatusionProj-master\Infrastructure\ExternalServices\Nvd\NvdClient.cs" containingFunctionPresentation="Method 'GetPageAtIndexAsync'">
-            <startOffsets>
-              <option value="9295" />
-            </startOffsets>
-            <endOffsets>
-              <option value="9296" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="8" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Infrastructure/Repositories/ThreatSourceRepository.cs</url>
-          <line>17</line>
-          <properties documentPath="D:\ThreatusionProj-master\Infrastructure\Repositories\ThreatSourceRepository.cs" containingFunctionPresentation="Method 'GetByCodeAsync'">
-            <startOffsets>
-              <option value="543" />
-            </startOffsets>
-            <endOffsets>
-              <option value="544" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="10" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Infrastructure/ExternalServices/Nvd/NvdClient.cs</url>
-          <line>119</line>
-          <properties documentPath="D:\ThreatusionProj-master\Infrastructure\ExternalServices\Nvd\NvdClient.cs" containingFunctionPresentation="Method 'GetRecentCvesAsModelAsync'">
-            <startOffsets>
-              <option value="4907" />
-            </startOffsets>
-            <endOffsets>
-              <option value="4908" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="12" />
-        </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Application/Services/NvdImportService.cs</url>
           <line>79</line>

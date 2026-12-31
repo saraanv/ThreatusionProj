@@ -15,6 +15,12 @@ public class CisaKevController : ControllerBase
         _sender = sender;
     }
 
+    /// <summary>
+    /// دریافت و ذخیره آسیب‌پذیری‌هایی که شواهدی از بهره‌برداری واقعی آن‌ها وجود دارد و در کاتالوگ CISA KEV ثبت شده‌اند.
+    /// </summary>
+    /// <param name="limit"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     [HttpPost("import")]
     public async Task<IActionResult> Import([FromQuery] int limit = 1,
         CancellationToken cancellationToken = default)

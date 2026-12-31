@@ -22,6 +22,11 @@ public class NvdController : ControllerBase
         _logger = logger;
     }
 
+    /// <summary>
+    /// مقدار کلید در Configuration را بررسی می‌کند.
+    /// </summary>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     [HttpGet("config-test")]
     public async Task<IActionResult> Configuration(CancellationToken cancellationToken)
     {
@@ -29,6 +34,19 @@ public class NvdController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>
+    /// مشخص می‌کند کاربر می‌خواهد یک CVE مشخص دریافت کند یا آسیب‌پذیری‌های یک بازه زمانی را
+    /// </summary>
+    /// <param name="cveId"></param>
+    /// <param name="startDate"></param>
+    /// <param name="endDate"></param>
+    /// <param name="resultsPerPage"></param>
+    /// <param name="target"></param>
+    /// <param name="start"></param>
+    /// <param name="end"></param>
+    /// <param name="count"></param>
+    /// <param name="error"></param>
+    /// <returns></returns>
     private bool TryParseSelection(string? cveId, string? startDate, string? endDate, int? resultsPerPage,
         out string? target, out DateOnly start, out DateOnly end, out int count, out string error)
     {
@@ -44,6 +62,15 @@ public class NvdController : ControllerBase
             target != null && CveIdValidator.IsValid(target);
     }
 
+    /// <summary>
+    /// دریافت اطلاعات واقعی از NVD و نمایش آن‌ها، بدون اجرای فرایند ذخیره‌سازی در دیتابیس
+    /// </summary>
+    /// <param name="startDate"></param>
+    /// <param name="endDate"></param>
+    /// <param name="resultsPerPage"></param>
+    /// <param name="cveId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     [HttpGet("test")]
     public async Task<IActionResult> Test([FromQuery] string? startDate, [FromQuery] string? endDate,
         [FromQuery] int? resultsPerPage, [FromQuery] string? cveId, CancellationToken cancellationToken)
@@ -60,6 +87,15 @@ public class NvdController : ControllerBase
         catch (HttpRequestException) { return Problem(title: "Failed to retrieve data from NVD", statusCode: 502); }
     }
 
+    /// <summary>
+    /// اطلاعات را وارد سیستم می‌کند
+    /// </summary>
+    /// <param name="startDate"></param>
+    /// <param name="endDate"></param>
+    /// <param name="resultsPerPage"></param>
+    /// <param name="cveId"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
     [HttpPost("import")]
     public async Task<IActionResult> Import(
         [FromQuery] string? startDate,

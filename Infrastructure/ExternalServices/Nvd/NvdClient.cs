@@ -286,7 +286,6 @@ public class NvdClient : INvdClient
                 ? statusElement.GetString()
                 : null;
 
-            // Extract English description
             string? description = null;
 
             if (cve.TryGetProperty("descriptions", out var descriptions) &&
@@ -304,7 +303,6 @@ public class NvdClient : INvdClient
                 }
             }
 
-            // Extract reference URLs
             var referenceUrls = new List<string>();
 
             if (cve.TryGetProperty("references", out var references) &&
@@ -324,7 +322,6 @@ public class NvdClient : INvdClient
                 }
             }
 
-            // Extract CVSS v3.1 score and severity
             double? cvssScore = null;
             string? cvssSeverity = null;
 
